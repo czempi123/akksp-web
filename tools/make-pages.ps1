@@ -23,6 +23,16 @@ $pages = @(
   @{ slug = 'blog/uver-nebo-zapujcka-moc-to-nereste'; title = 'Úvěr nebo zápůjčka? Moc to neřešte. · Blog · AKKSP';
      desc = 'Kdy jde o úvěr a kdy o zápůjčku, proč na názvu smlouvy tolik nezáleží a co do smlouvy o půjčce určitě sepsat.';
      img  = '2024-11-bryle.jpg' },
+  # Serie Nastupnictvi (nahledy: text je volne prevypraveni clanku z aktrinec.cz)
+  @{ slug = 'blog/pravni-aspekty-predani-firmy'; title = 'Právní architektura nástupnictví: Jak převést firmu a neztratit kontrolu · Blog · AKKSP';
+     desc = 'Převod podílu je jen jedním z prvků nástupnictví. Jak propojit korporátní dokumenty, dědické plánování, rodinný majetek a pravidla rozhodování.';
+     img  = '2025-01-schody-3.jpg' },
+  @{ slug = 'blog/vyber-nastupce-ve-firme'; title = 'Nástupce nestačí jmenovat: Jak oddělit vlastnictví firmy od jejího řízení · Blog · AKKSP';
+     desc = 'Dobrý budoucí vlastník nemusí být nejlepším ředitelem. Jak oddělit vlastnickou a manažerskou roli a předejít sporům v rodině.';
+     img  = '2024-11-20241114_135120.jpg' },
+  @{ slug = 'blog/planovani-nastupnictvi-ve-firme'; title = 'Generační nástupnictví nezačíná smlouvou. Začíná rozhodnutím vlastníka · Blog · AKKSP';
+     desc = 'Nástupnictví začíná vyjasněním cílů vlastníka, teprve potom přichází na řadu smlouvy. Jak předání firmy připravit po etapách.';
+     img  = '2024-11-stolek.jpg' },
   @{ slug = 'tym'; title = 'Náš tým · AKKSP advokátní kancelář';
      desc = 'Advokáti, koncipienti a odborné asistentky AKKSP advokátní kanceláře v Třinci: české i polské právo.';
      img  = '2024-11-20241114_135120.jpg' },
@@ -61,7 +71,7 @@ foreach ($p in $pages) {
   $up = '../' * ($p.slug.Split('/').Count)
   $t = [regex]::Replace($t, '(<link rel="preload" as="image" href=")[^"]*', "`${1}$up../assets/aktrinec/$($p.img)")
   $t = [regex]::Replace($t, '(<meta property="og:image" content=")[^"]*', "`${1}$up../assets/aktrinec/$($p.img)")
-  $t = $t.Replace('<link rel="stylesheet" href="css/sections.css?v=18">', "<link rel=`"stylesheet`" href=`"css/sections.css?v=18`">`n  <link rel=`"stylesheet`" href=`"css/pages.css?v=16`">")
+  $t = $t.Replace('<link rel="stylesheet" href="css/sections.css?v=20">', "<link rel=`"stylesheet`" href=`"css/sections.css?v=20`">`n  <link rel=`"stylesheet`" href=`"css/pages.css?v=19`">")
   # cesty o uroven(e) niz
   $t = $t.Replace('"../assets/', "`"$up../assets/").Replace('"../wordpress/', "`"$up../wordpress/")
   $t = $t.Replace('href="css/', "href=`"${up}css/")

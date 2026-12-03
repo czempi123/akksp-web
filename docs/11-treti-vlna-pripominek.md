@@ -11,8 +11,9 @@ Nadpisy s efektem „vyjetí z masky" (`.ak-mask`) mají `clip-path`, který je 
 
 - Rozcestník (3 panely) je přímo v úvodu jako skleněné karty (`.ak-route--glass`), pod nimi šipka dolů (`.ak-hero__down`, posune na „Proč právě AKKSP?").
 - „Více o nás" je sekundární tlačítko. 30+ → 35+ na celém webu.
-- „S čím vám pomůžeme": kompaktní čisté dlaždice 3 × 3 jako logo (kolem 265 px, úzké spáry), kontrastní: světlé dlaždice s navy textem na tmavém pozadí sekce, bez čísel a bez náhledu obsahu, jen název s jantarovou linkou (při najetí se protáhne). Vlevo nadpis, podnadpis a dole blok „Nevíte, kam váš případ patří?". Po rozkliknutí se dlaždice nezvětší: název vyjede nahoru do řádku s křížkem a pod ním se postupně vysunou pododdíly. Nikde se neukáže posuvník: když se delší seznam (hlavně PL/EN) nevejde, `site.js` (`fitAreas`) v té jedné dlaždici zmenší písmo po půl pixelu (nejvýš na 11 px). Na mobilu zůstává klasický akordeon, dlaždice jdou v pořadí čtení po řádcích.
-- Tým: 4 osoby + karta „Celý tým" (`.ak-person--all`, mřížka 3 × 3, odkaz na přehled týmu `site/tym/`). Fotky lidí vedou na jejich profily.
+- „S čím vám pomůžeme": kompaktní čisté dlaždice 3 × 3 jako logo (kolem 265 px, úzké spáry), kontrastní, ale plynulé: světlé dlaždice (teplý přechod papíru do písková, měkký rozptýlený stín, jemná záře za mřížkou) s navy textem na tmavém pozadí sekce, bez čísel a bez náhledu obsahu, jen název s jantarovou linkou (při najetí se protáhne). Vlevo nadpis, podnadpis a dole blok „Řešíte něco jiného?". Po rozkliknutí se dlaždice nezvětší: název vyjede nahoru do řádku s křížkem a pod ním se postupně vysunou pododdíly. Nikde se neukáže posuvník: když se delší seznam (hlavně PL/EN) nevejde, `site.js` (`fitAreas`) v té jedné dlaždici zmenší písmo po půl pixelu (nejvýš na 11 px). Na mobilu zůstává klasický akordeon, dlaždice jdou v pořadí čtení po řádcích.
+- Tým: 4 osoby + karta „Celý tým" (`.ak-person--all`, odkaz na přehled týmu `site/tym/`). Na kartě je značka z loga: 3 × 3 čtverce, první zlatý s „ak" jako v logu, ostatní se při najetí postupně rozsvítí od prvního. Bez čísla a bez popisku pod jménem. Fotky lidí vedou na jejich profily.
+- Články („Aktuálně", blog): při najetí nadpis přejede jemný zlatý zvýrazňovač a šipka „Číst článek" popojede.
 - Reference: místo iniciál silueta (`i-person` ve spritu, `.ak-ref__badge--person`), také ve WP widgetu.
 - Loga klientů: černá, při najetí původní barvy, zvednutí a zlatá linka (v tmavém pruhu bílá → zlatá). Světlá loga (Třinecké železárny, KOVONA, Třinecká projekce, Třinecký inženýring, STEELTEC) mají třídu `is-mono` a při najetí zůstávají černá, jinak by na světlém pozadí zmizela.
 
@@ -24,7 +25,7 @@ Blok „Kudy k nám": náhled mapy, Google Maps se načte až po kliknutí (bez 
 
 - Nová fotka záhlaví.
 - Mozaika „životních situací" (`.ak-situations`) se 4 stock fotkami.
-- „S čím nejčastěji pomáháme" jako šachovnice (`.ak-chess`): liché dlaždice zlaté, sudé světlejší na tmavém. Bez čísel, název a text na středu dlaždice.
+- „S čím nejčastěji pomáháme" jako šachovnice (`.ak-chess`): liché dlaždice zlaté, sudé světlejší na tmavém, mřížka nejvýš 760 px široká. Bez čísel, název a text na středu dlaždice.
 - Tým 4 + 1 (Adam místo Davida), články jako na homepage.
 
 ## Nové stránky
@@ -33,6 +34,7 @@ Blok „Kudy k nám": náhled mapy, Google Maps se načte až po kliknutí (bez 
 - **Profily** `site/tym/<jmeno>/` (19 lidí; Naďa Gulisová a Ester Karasová nemají profil ani na aktrinec.cz). Data jsou v `tools/team.json`, stránky generuje `tools/make-team.py` (spouští ho `make-pages.ps1`): specializace pod jménem jako proužky, které se postupně „načítají" (po krocích, s běžícím procentem, každý zhruba 2 s a další se zpožděním, `[data-skills]`), bio vlevo, vzdělání a kontakt méně výrazně vpravo. **Texty bio jsou věrná shrnutí** z aktrinec.cz (označená `data-todo`, kromě zakladatelů, kde je přesná jediná věta), nahradit přesným zněním v `team.json`. Oblasti v postranním sloupci (Rodina, Firma…) se berou z dlaždic homepage.
 - `site/blog/` (zdroj `tools/pages/blog.html`): seznam článků v `<script id="blog-data">`, 9 na stránku (`?strana=N`), první 3 jako karty s fotkou v řadě, pod nimi 6 ve stejných třech sloupcích. Stránkování drží stejnou mřížku: vlevo „Předchozí", uprostřed čísla stránek, vpravo „Další" (na mobilu jen šipky). Fotky patří k pozici (`[data-slot]`), ne k článku, takže při listování zůstávají na místě.
 - `site/blog/uver-nebo-zapujcka-moc-to-nereste/`: vzorový článek s ukazatelem přečtení (proužek pod menu + kroužek s % a zbývajícími minutami). **Text je parafráze** (`data-todo`).
+- Série **Nástupnictví** (3 nejnovější články, JUDr. Jana Kantorová): `site/blog/planovani-nastupnictvi-ve-firme/`, `…/vyber-nastupce-ve-firme/`, `…/pravni-aspekty-predani-firmy/`. **Náhledy rozvržení**: text je volné převyprávění článků z aktrinec.cz (`data-todo`), ve WordPressu se vloží plné znění. V postranním sloupci autorka a přehled dílů série (aktuální díl jantarovou linkou), na konci odkaz na další díl. Zdroj: `tools/pages/blog/<slug>.html`. Odkazují na ně blog, homepage (Aktuálně) i profil autorky; v PL/EN vedou na české stránky.
 - U článků v sekci je v menu podtržená nadřazená položka (`make-pages.ps1` přidá `aria-current="true"`).
 
 ## Mobilní menu

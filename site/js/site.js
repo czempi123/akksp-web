@@ -136,7 +136,7 @@
     const imgs = [...feat.querySelectorAll("[data-slot]")].map((s) => s.innerHTML);
     const t = box.dataset;
     const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const meta = (p) => esc(p.cat || p.author || "");
+    const meta = (p) => esc(p.cat || ""); // na kartě vždy téma, ne autor
     const pageFromUrl = () => Math.min(pages, Math.max(1, parseInt(new URLSearchParams(location.search).get("strana"), 10) || 1));
     const render = (n, scroll) => {
       const slice = posts.slice((n - 1) * per, n * per);

@@ -2,6 +2,7 @@
   "_note": "Pracovní polský překlad homepage (CZ -> PL). Nutná kontrola rodilým mluvčím. Páry se nahrazují v uvedeném pořadí. Generuje tools/make-lang.ps1.",
   "pairs": [
     ["href=\"blog/\"", "href=\"#aktuality\" data-todo=\"Podstránka zatím jen v češtině\""],
+    ["href=\"blog/", "href=\"../blog/"],
     ["href=\"tym/", "href=\"../tym/"],
     ["href=\"pro-firmy/\"", "href=\"#oblasti\" data-todo=\"Podstránka zatím jen v češtině\""],
     ["href=\"o-nas/\"", "href=\"#proc\" data-todo=\"Podstránka zatím jen v češtině\""],
@@ -159,8 +160,8 @@
     ["Dobrý budoucí vlastník nemusí být nejlepším generálním ředitelem a schopný manažer nemusí být členem rodiny.", "Dobry przyszły właściciel nie musi być najlepszym prezesem, a zdolny menedżer nie musi być członkiem rodziny."],
     ["Generační nástupnictví nezačíná smlouvou. Začíná rozhodnutím vlastníka", "Sukcesja pokoleniowa nie zaczyna się od umowy. Zaczyna się od decyzji właściciela"],
     ["Vlastník firmy obvykle dokáže přesně popsat zákazníky, výrobní procesy i finanční plán.", "Właściciel firmy zwykle potrafi dokładnie opisać klientów, procesy produkcyjne i plan finansowy."],
-    ["Předání firmy nové generaci: Jak úspěšně naplánovat nástupnictví", "Przekazanie firmy nowemu pokoleniu: jak skutecznie zaplanować sukcesję"],
-    ["Předání firmy patří k nejdůležitějším rozhodnutím v životě podnikatele.", "Przekazanie firmy to jedna z najważniejszych decyzji w życiu przedsiębiorcy."],
+    ["Právní architektura nástupnictví: Jak převést firmu a neztratit kontrolu", "Prawna architektura sukcesji: jak przekazać firmę i nie stracić kontroli"],
+    ["Převod podílu je jen jedním z prvků nástupnictví.", "Przeniesienie udziałów to tylko jeden z elementów sukcesji."],
     ["Číst článek", "Czytaj artykuł"],
     ["IČO: 27787541<br>Zápis v obchodním rejstříku:<br>C 29686 u Krajského soudu v Ostravě<br>ID datové schránky: xvwje95", "IČO (nr identyfikacyjny): 27787541<br>Wpis do czeskiego rejestru handlowego:<br>C 29686, Sąd Krajowy w Ostrawie<br>ID skrzynki danych: xvwje95"],
     ["<h2>Adresy</h2>", "<h2>Adresy</h2>"],
@@ -204,10 +205,10 @@
     ["Mapa se načte ze služby Google Maps.", "Mapa zostanie wczytana z usługi Google Maps."],
     ["alt=\"Náhled mapy: AKKSP advokátní kancelář v Třinci\"", "alt=\"Podgląd mapy: kancelaria AKKSP w Trzyńcu\""],
     ["data-map-title=\"Mapa: AKKSP advokátní kancelář, Husova 401, Třinec\"", "data-map-title=\"Mapa: kancelaria AKKSP, Husova 401, Trzyniec\""],
-    ["aria-label=\"Nevíte si rady\"", "aria-label=\"Potrzebujesz porady\""],
-    ["<h3 class=\"ak-h3\">Nevíte, kam váš případ patří?</h3>", "<h3 class=\"ak-h3\">Nie wiesz, gdzie pasuje Twoja sprawa?</h3>"],
+    ["aria-label=\"Řešíte něco jiného\"", "aria-label=\"Coś innego\""],
+    ["<h3 class=\"ak-h3\">Řešíte něco jiného?</h3>", "<h3 class=\"ak-h3\">Masz inną sprawę?</h3>"],
     ["<p>Popište nám situaci. Ozveme se a&nbsp;doporučíme další postup.</p>", "<p>Opisz nam sytuację. Odezwiemy się i&nbsp;zaproponujemy dalsze kroki.</p>"],
-    ["<span class=\"ak-person__name\">Celý tým</span><span class=\"ak-mono\">Advokáti a&nbsp;koncipienti</span>", "<span class=\"ak-person__name\">Cały zespół</span><span class=\"ak-mono\">Adwokaci i&nbsp;aplikanci</span>"],
+    ["<span class=\"ak-person__name\">Celý tým</span>", "<span class=\"ak-person__name\">Cały zespół</span>"],
     ["<!-- 5. karta: proklik na celý tým (není to konkrétní osoba) -->", "<!-- 5. karta: cały zespół -->"]
   ]
 }

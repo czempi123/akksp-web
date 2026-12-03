@@ -45,11 +45,15 @@ def card(p, i, prefix, assets, extra=""):
     return f'<a class="ak-person ak-reveal" style="--i:{i}" href="{prefix}{p["slug"]}/">{body}</a>'
 
 
-def all_card(i, href, count):
+ALL_GRID = '<span class="ak-team-all__grid" aria-hidden="true"><i><svg class="ak-team-all__ak" viewBox="0 1.32 34.02 34.02" aria-hidden="true"><path d="M11.49,29.78l-.22-1.92h-.09c-.85,1.2-2.49,2.27-4.66,2.27-3.09,0-4.66-2.17-4.66-4.38,0-3.68,3.28-5.7,9.16-5.67v-.32c0-1.26-.35-3.53-3.46-3.53-1.42,0-2.9.44-3.97,1.13l-.63-1.83c1.26-.82,3.09-1.35,5.01-1.35,4.66,0,5.79,3.18,5.79,6.24v5.7c0,1.32.06,2.61.25,3.65h-2.52ZM11.08,22c-3.02-.06-6.46.47-6.46,3.43,0,1.79,1.2,2.64,2.61,2.64,1.98,0,3.24-1.26,3.69-2.55.09-.28.16-.6.16-.88v-2.65Z"/><path d="M20.97,21.52h.06c.38-.54.91-1.2,1.36-1.73l4.47-5.26h3.34l-5.89,6.27,6.71,8.98h-3.37l-5.26-7.31-1.42,1.57v5.73h-2.74V7.42h2.74v14.11Z"/></svg></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'
+
+
+def all_card(i, href):
+    # karta „Celý tým“: značka z loga, první čtverec zlatý s „ak“, ostatní se při najetí rozsvítí
     return (f'<a class="ak-person ak-person--all ak-reveal" style="--i:{i}" href="{href}">\n'
-            f'        <span class="ak-person__img ak-team-all"><span class="ak-team-all__grid" aria-hidden="true">{"<i></i>" * 9}</span>'
-            f'<span class="ak-team-all__num">{count}</span><span class="ak-team-all__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico"><use href="#i-arrow"/></svg></span></span>\n'
-            f'        <span class="ak-person__name">Celý tým</span><span class="ak-mono">Advokáti, koncipienti a&nbsp;kancelář</span>\n      </a>')
+            f'        <span class="ak-person__img ak-team-all">{ALL_GRID}'
+            f'<span class="ak-team-all__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico"><use href="#i-arrow"/></svg></span></span>\n'
+            f'        <span class="ak-person__name">Celý tým</span>\n      </a>')
 
 
 def cta(assets):
@@ -199,7 +203,7 @@ def profile(p):
     </div>
     <div class="ak-team__people ak-team__people--5">
       {cards}
-      {all_card(4, "../", str(len(PEOPLE)))}
+      {all_card(4, "../")}
     </div>
   </div>
 </section>

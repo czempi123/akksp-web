@@ -159,8 +159,11 @@
 .ak-post img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: saturate(.35); transition: filter 900ms var(--ak-ease), transform var(--ak-t-slow) var(--ak-ease); }
 .ak-post:hover img { filter: saturate(1); transform: scale(1.02); }
 .ak-post h3 { font-size: 24px; }
-.ak-post h3 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--ak-t) var(--ak-ease); }
-.ak-post:hover h3 a { background-size: 100% 1px; }
+/* najetí: nadpis přejede jemný zlatý zvýrazňovač (spodní část písma, řádek po řádku), šipka „Číst článek“ popojede */
+.ak-post h3 a { background: linear-gradient(rgb(248 196 111 / .55), rgb(248 196 111 / .55)) 0 88% / 0 .4em no-repeat; transition: background-size 700ms var(--ak-ease); }
+.ak-post:hover h3 a, .ak-post:focus-within h3 a { background-size: 100% .4em; }
+.ak-post:hover .ak-link .ak-ico, .ak-post:focus-within .ak-link .ak-ico { transform: translateX(3px); }
+.ak-dark .ak-post h3 a { background-image: linear-gradient(rgb(248 196 111 / .35), rgb(248 196 111 / .35)); }
 .ak-post .ak-link { margin-top: auto; align-self: flex-start; }
 
 /* --- 9 · Patička: značka | kontakt | adresy | dokumenty | média ---------- */
@@ -410,14 +413,26 @@
    se zlatou linkou, žádná čísla ani náhled obsahu. Po rozkliknutí se dlaždice
    nezvětší: název vyjede nahoru do řádku s křížkem a pod ním se postupně vysunou
    pododdíly. Na mobilu zůstává klasický akordeon. */
-/* Kontrast: světlé dlaždice na tmavém pozadí sekce (navy text, ovládání jako na světlé ploše) */
+/* Kontrast: světlé dlaždice na tmavém pozadí sekce, ale plynule: teplý přechod
+   papíru do písková, měkký rozptýlený stín, jemná záře za mřížkou. Najetí a otevření
+   rozjasní dlaždici přes vrstvu ::before (přechod barvy jde animovat jen takto). */
 .ak-areas--logo .ak-area {
   --fg: var(--ak-ink); --fg-2: var(--ak-ink-64); --line-strong: var(--ak-ink-44); --ctrl: var(--ak-ink);
   --inv-bg: var(--ak-navy); --inv-fg: var(--ak-gold-soft); --inv-edge: var(--ak-navy);
-  background: var(--ak-paper); color: var(--ak-ink-body); box-shadow: 0 18px 44px rgb(0 10 20 / .3);
-  transition: background-color var(--ak-t) var(--ak-ease), box-shadow var(--ak-t) var(--ak-ease); }
-.ak-areas--logo .ak-area:hover { background: #fff; }
-.ak-areas--logo .ak-area.is-open { background: #fff; box-shadow: inset 0 0 0 1px var(--ak-gold-line), 0 18px 44px rgb(0 10 20 / .3); }
+  position: relative; isolation: isolate; color: var(--ak-ink-body);
+  background: linear-gradient(160deg, #FAF8F4 0%, #F2EDE5 58%, #E7DFD3 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), inset 0 0 0 1px rgb(255 255 255 / .18), 0 2px 4px rgb(0 10 20 / .14), 0 24px 56px -16px rgb(0 10 20 / .55);
+  transition: box-shadow 700ms var(--ak-ease); }
+.ak-areas--logo .ak-area::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 90% at 30% 0%, #fff, rgb(255 255 255 / .6)); opacity: 0; transition: opacity 700ms var(--ak-ease); }
+.ak-areas--logo .ak-area:hover::before { opacity: .55; }
+.ak-areas--logo .ak-area.is-open::before { opacity: .8; }
+.ak-areas--logo .ak-area.is-open { box-shadow: inset 0 0 0 1px rgb(222 182 108 / .7), 0 2px 4px rgb(0 10 20 / .14), 0 28px 64px -16px rgb(0 10 20 / .6); }
+@media (min-width: 861px) {
+  .ak-areas--logo .ak-areas__cols { position: relative; }
+  .ak-areas--logo .ak-areas__cols::before { content: ""; position: absolute; inset: -18%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(250 248 244 / .09), rgb(250 248 244 / .03) 60%, transparent); }
+}
 .ak-areas--logo .ak-area__title { color: var(--ak-ink); }
 .ak-areas--logo .ak-list-sq li { color: rgb(10 14 69 / .78); }
 .ak-areas--logo .ak-list-sq li::before { background: var(--ak-amber); }
@@ -469,14 +484,18 @@
 .ak-team--row .ak-person__name { font-size: 19px; }
 .ak-team-all { position: relative; aspect-ratio: 4 / 5; background: var(--ak-navy) !important; isolation: isolate; }
 .ak-team-all::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 100% 0%, rgb(18 50 73 / .95), transparent 70%), radial-gradient(60% 50% at 0% 100%, rgb(226 148 33 / .14), transparent 70%); }
-.ak-team-all__grid { position: absolute; left: 50%; top: 42%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12.5%; }
-.ak-team-all__grid i { background: var(--ak-paper-16); transition: background-color 450ms var(--ak-ease), transform 450ms var(--ak-ease); }
-.ak-team-all__grid i:nth-child(9) { background: var(--ak-gold); }
-.ak-person--all:hover .ak-team-all__grid i, .ak-person--all:focus-visible .ak-team-all__grid i { background: var(--ak-gold-soft); transform: scale(.86); }
-.ak-team-all__grid i:nth-child(1) { transition-delay: 0ms; } .ak-team-all__grid i:nth-child(2) { transition-delay: 40ms; } .ak-team-all__grid i:nth-child(3) { transition-delay: 80ms; }
-.ak-team-all__grid i:nth-child(4) { transition-delay: 40ms; } .ak-team-all__grid i:nth-child(5) { transition-delay: 80ms; } .ak-team-all__grid i:nth-child(6) { transition-delay: 120ms; }
-.ak-team-all__grid i:nth-child(7) { transition-delay: 80ms; } .ak-team-all__grid i:nth-child(8) { transition-delay: 120ms; } .ak-team-all__grid i:nth-child(9) { transition-delay: 160ms; }
-.ak-team-all__num { position: absolute; left: var(--ak-s-5); bottom: var(--ak-s-5); font-family: var(--ak-serif); font-size: clamp(32px, 2.6vw, 44px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--ak-gold-soft); }
+/* značka z loga: 3 × 3, první čtverec zlatý s „ak“ (jako v logu). Při najetí se ostatní
+   čtverce postupně rozsvítí od prvního, tým se „složí“ do loga. Bez čísla a popisku. */
+.ak-team-all__grid { position: absolute; left: 50%; top: 46%; width: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12.5%; }
+.ak-team-all__grid i { position: relative; background: rgb(250 248 244 / .14); transition: background-color 500ms var(--ak-ease), transform 500ms var(--ak-ease); }
+.ak-team-all__grid i:first-child { background: var(--ak-gold-soft); }
+.ak-team-all__ak { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ak-navy); stroke: var(--ak-navy); stroke-width: .6px; }
+.ak-person--all:hover .ak-team-all__grid i:not(:first-child), .ak-person--all:focus-visible .ak-team-all__grid i:not(:first-child) { background: var(--ak-paper); }
+.ak-person--all:hover .ak-team-all__grid i:first-child, .ak-person--all:focus-visible .ak-team-all__grid i:first-child { transform: scale(1.06); }
+.ak-person--all:hover .ak-team-all__grid i:nth-child(2), .ak-person--all:hover .ak-team-all__grid i:nth-child(4) { transition-delay: 60ms; }
+.ak-person--all:hover .ak-team-all__grid i:nth-child(3), .ak-person--all:hover .ak-team-all__grid i:nth-child(5), .ak-person--all:hover .ak-team-all__grid i:nth-child(7) { transition-delay: 140ms; }
+.ak-person--all:hover .ak-team-all__grid i:nth-child(6), .ak-person--all:hover .ak-team-all__grid i:nth-child(8) { transition-delay: 220ms; }
+.ak-person--all:hover .ak-team-all__grid i:nth-child(9) { transition-delay: 300ms; }
 .ak-team-all__go { position: absolute; right: var(--ak-s-4); bottom: var(--ak-s-4); width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--ak-r-1); background: var(--ak-gold-soft); color: var(--ak-navy);
   transition: background-color var(--ak-t-inv) var(--ak-ease), color var(--ak-t-inv) var(--ak-ease), box-shadow var(--ak-t-inv) var(--ak-ease); }
 .ak-person--all:hover .ak-team-all__go, .ak-person--all:focus-visible .ak-team-all__go { background: var(--ak-navy); color: var(--ak-gold); box-shadow: inset 0 0 0 1px var(--ak-gold); }
