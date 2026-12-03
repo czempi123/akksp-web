@@ -1,0 +1,576 @@
+{
+  "_info": "Data týmu pro stránky site/tym/ (generuje tools/make-team.py). Zdroj: aktrinec.cz/nas-tym/. Bio jsou zatím věrné shrnutí (bioTodo), nahradit přesným zněním z webu.",
+  "groups": [
+    {
+      "id": "advokati",
+      "title": "Advokáti"
+    },
+    {
+      "id": "polsko",
+      "title": "Advokáti pro polské právo"
+    },
+    {
+      "id": "koncipienti",
+      "title": "Advokátní koncipienti"
+    },
+    {
+      "id": "kancelar",
+      "title": "Odborné asistentky"
+    }
+  ],
+  "people": [
+    {
+      "slug": "jana-kantorova",
+      "src": "judr-jana-kantorova",
+      "group": "advokati",
+      "name": "JUDr. Jana Kantorová",
+      "role": "Advokát",
+      "photo": "2024-12-Kantorova.jpg",
+      "skills": [
+        "Právo obchodních korporací",
+        "Akvizice, právní audity a přeměny společností",
+        "Převody kapitálových účastí",
+        "Vztahy osob v rámci koncernu",
+        "Restrukturalizace a likvidace společností"
+      ],
+      "education": "Právnická fakulta Univerzity Karlovy v Praze",
+      "areas": [
+        "Firma",
+        "Obchod"
+      ],
+      "bio": [
+        "Advokátkou je od roku 1996 a její hlavní specializací je právo obchodních korporací.",
+        "Klientům se věnuje osobně a při podrobných konzultacích hledá co nejvhodnější rady a řešení.",
+        "Klade důraz na průběžné vzdělávání a rozvoj svůj i kolegů. Rady nestaví jen na teorii, ale hlavně na poznání podmínek a problémů klienta; kancelář pracuje jako tým, který sdílí zkušenosti.",
+        "Mimo práci odpočívá aktivně: v létě na kole, v zimě na lyžích. Celoživotním koníčkem je tanec."
+      ],
+      "quote": "Rady stavím na poznání podmínek a problémů klienta, ne jen na teorii.",
+      "articles": [
+        [
+          "Právní architektura nástupnictví: Jak převést firmu a neztratit kontrolu",
+          "https://aktrinec.cz/pravni-aspekty-predani-firmy/"
+        ],
+        [
+          "Nástupce nestačí jmenovat: Jak oddělit vlastnictví firmy od jejího řízení",
+          "https://aktrinec.cz/vyber-nastupce-ve-firme/"
+        ],
+        [
+          "Generační nástupnictví nezačíná smlouvou. Začíná rozhodnutím vlastníka",
+          "https://aktrinec.cz/planovani-nastupnictvi-ve-firme/"
+        ]
+      ]
+    },
+    {
+      "slug": "michaela-kadlubcova-skutova",
+      "src": "mgr-michaela-kadlubcova-skutova",
+      "group": "advokati",
+      "name": "Mgr. Michaela Kadlubcová Škutová",
+      "role": "Advokát",
+      "photo": "2024-12-Kadlubcova.jpg",
+      "skills": [
+        "Rodinné právo",
+        "Nemovité věci",
+        "Smlouvy",
+        "Pohledávky a dluhy",
+        "Směnky"
+      ],
+      "education": "Právnická fakulta Masarykovy univerzity v Brně",
+      "areas": [
+        "Rodina",
+        "Majetek",
+        "Život"
+      ],
+      "linkedin": "https://www.linkedin.com/in/michaela-kadlubcov%C3%A1-%C5%A1kutov%C3%A1-8992a8172/",
+      "bio": [
+        "Věnuje se především vztahům k nemovitostem a rodinnému právu. V osobních a citlivých věcech, jako je rozvod, dělení majetku nebo dědické řízení, je profesionální, empatická a komunikativní.",
+        "Je otevřená i dalším oblastem soukromého práva: obchodním vztahům, tvorbě smluv, zajištění závazků a vymáhání dluhů.",
+        "Má ráda směnečné právo pro jeho logiku a stabilitu.",
+        "Ve volném čase tvoří a vždy má rozpracovaný nějaký vlastní projekt."
+      ]
+    },
+    {
+      "slug": "ondrej-kadlubiec",
+      "src": "mgr-ondrej-kadlubiec",
+      "group": "advokati",
+      "name": "Mgr. Ondřej Kadlubiec",
+      "role": "Advokát",
+      "photo": "2024-12-182-1.jpg",
+      "skills": [
+        "Obchodní společnosti",
+        "Smlouvy",
+        "Akvizice",
+        "Hospodářská soutěž"
+      ],
+      "education": "Právnická fakulta Masarykovy univerzity v Brně",
+      "areas": [
+        "Obchod",
+        "Firma"
+      ],
+      "bio": [
+        "Vyrostl jako podnikový právník v jedné z největších korporací v Česku a později pro ni řadu let jako advokát vedl a poskytoval právní služby.",
+        "Tíhne k obchodním korporacím a jejich problémům, kterým raději předchází, než aby je jen řešil. Rozumí lidem, kteří chtějí firmy koupit nebo v nich pracují.",
+        "Na věci se dívá v širších souvislostech, je pečlivý a má silný smysl pro odpovědnost."
+      ],
+      "articles": [
+        [
+          "Úvěr nebo zápůjčka? Moc to neřešte.",
+          "../../blog/uver-nebo-zapujcka-moc-to-nereste/"
+        ],
+        [
+          "Zajišťovací převod práva – zajímavá varianta zajištění dluhu",
+          "https://aktrinec.cz/zajistovaci-prevod-prava-zajimava-varianta-zajisteni-dluhu/"
+        ],
+        [
+          "Úmluva o promlčení při mezinárodní koupi zboží",
+          "https://aktrinec.cz/umluva-o-promlceni-pri-mezinarodni-koupi-zbozi/"
+        ],
+        [
+          "CBAM – uhlíkové clo",
+          "https://aktrinec.cz/cbam-uhlikove-clo/"
+        ]
+      ]
+    },
+    {
+      "slug": "david-troszok",
+      "src": "mgr-david-troszok",
+      "group": "advokati",
+      "name": "Mgr. David Troszok",
+      "role": "Advokát",
+      "photo": "2024-12-P6200389CHO-scaled-e1692876753442.jpg",
+      "skills": [
+        "Obchodní právo",
+        "Pracovní právo",
+        "Spory",
+        "Trestní právo"
+      ],
+      "education": "Právnická fakulta Univerzity Karlovy v Praze (2003)",
+      "areas": [
+        "Majetek",
+        "Práce",
+        "Problémy"
+      ],
+      "linkedin": "https://www.linkedin.com/in/david-troszok-033961331/",
+      "bio": [
+        "Studium na Právnické fakultě Univerzity Karlovy zakončil v roce 2003 a členem týmu kanceláře se stal už během studií.",
+        "Prošel širokým spektrem oborů od vymáhání pohledávek, soudních sporů, exekucí a insolvencí po pracovní, korporátní, rodinné a trestní právo.",
+        "Specializuje se na obchodní, smluvní a pracovní právo, právní analýzy a soudní spory. Obhajuje klienty v trestních věcech a zastupuje je před Úřadem pro ochranu hospodářské soutěže ve věcech veřejných zakázek.",
+        "Baví ho dynamika každého nového případu, vedení týmu a podpora mladších kolegů. Ke klientům přistupuje individuálně a hledá řešení na míru.",
+        "Ve volném čase hraje tenis a čte knihy."
+      ],
+      "articles": [
+        [
+          "Nárokové a nenárokové složky mzdy",
+          "https://aktrinec.cz/narokove-a-nenarokove-slozky-mzdy/"
+        ],
+        [
+          "Může zaměstnavatel ukládat zaměstnancům pokuty?",
+          "https://aktrinec.cz/muze-zamestnavatel-ukladat-zamestnancum-pokuty/"
+        ],
+        [
+          "Jak správně uplatnit zákonné předkupní právo?",
+          "https://aktrinec.cz/jak-spravne-uplatnit-zakonne-predkupni-pravo/"
+        ]
+      ]
+    },
+    {
+      "slug": "dorota-filipczyk",
+      "src": "mgr-dorota-filipczyk",
+      "group": "advokati",
+      "name": "Mgr. Dorota Filipczyk",
+      "role": "Advokát",
+      "photo": "2024-12-P6290544CHO-scaled-e1692876639242.jpg",
+      "skills": [
+        "Polské právo",
+        "Obchodní právo",
+        "Obchodní společnosti",
+        "Akvizice"
+      ],
+      "education": "Fakulta práva a veřejné správy Slezské univerzity v Katovicích (2003)",
+      "membership": "Česká advokátní komora; Advokátní komora v Bielsku-Białé (zahraniční advokát)",
+      "areas": [
+        "Firma",
+        "Obchod"
+      ],
+      "bio": [
+        "V obchodním a korporátním právu působí přes 20 let; v týmu kanceláře začínala v roce 2002.",
+        "Po studiu na Slezské univerzitě v Katovicích složila českou advokátní zkoušku a kromě České advokátní komory je zapsaná i v Bielsku-Białé jako zahraniční advokát.",
+        "Pomáhá firmám z Česka i zahraničí se zakládáním a reorganizací společností, akvizicemi a obchodními smlouvami a propojuje české a polské právo.",
+        "Ve volném čase tančí, věnuje se folkloru, sportu a přírodě."
+      ],
+      "articles": [
+        [
+          "Koupě nemovitosti v Česku vs. Polsku: Jaké jsou hlavní rozdíly?",
+          "https://aktrinec.cz/koupe-nemovitosti-v-cesku-vs-polsku-jake-jsou-hlavni-rozdily/"
+        ]
+      ]
+    },
+    {
+      "slug": "adam-tomoszek",
+      "src": "mgr-adam-tomoszek",
+      "group": "advokati",
+      "name": "Mgr. Adam Tomoszek",
+      "role": "Advokát",
+      "photo": "2024-12-P6200448CHO-scaled-e1692877048784.jpg",
+      "skills": [
+        "Obchodní právo",
+        "Právo duševního vlastnictví",
+        "Insolvence",
+        "Spory"
+      ],
+      "education": "Právnická fakulta Masarykovy univerzity v Brně",
+      "areas": [
+        "©®™"
+      ],
+      "linkedin": "https://www.linkedin.com/in/adam-tomoszek-029b5b335/",
+      "bio": [
+        "Adam Tomoszek se v AKKSP věnuje obchodnímu právu, insolvencím a právu průmyslového vlastnictví.",
+        "V obchodním právu připravuje a kontroluje smlouvy a zastupuje klienty ve sporech. V oblasti průmyslového vlastnictví radí s ochrannými známkami, patenty a užitnými vzory.",
+        "Ke každému případu přistupuje s důrazem na detail a hledá řešení, která jsou praktická a efektivní.",
+        "Mimo kancelář jezdí na kole, chodí na túry, hraje volejbal, tenis a badminton a také na housle."
+      ],
+      "quote": "Klienti oceňují jeho systematický přístup.",
+      "articles": [
+        [
+          "Kdo si počká, ten se (možná) dočká",
+          "https://aktrinec.cz/kdo-si-pocka-ten-se-mozna-docka-2/"
+        ],
+        [
+          "CISG není název kriminálního seriálu",
+          "https://aktrinec.cz/cisg-neni-nazev-kriminalniho-serialu/"
+        ],
+        [
+          "Opakování matka moudrosti, aneb i úřadům je dřívější rozhodovací praxi někdy nutné připomenout",
+          "https://aktrinec.cz/opakovani-matka-moudrosti-aneb-i-uradum-je-drivejsi-rozhodovaci-praxi-nekdy-nutne-pripomenout/"
+        ]
+      ]
+    },
+    {
+      "slug": "jakub-mrozek",
+      "src": "mgr-jakub-mrozek",
+      "group": "advokati",
+      "name": "Mgr. Jakub Mrózek",
+      "role": "Advokát",
+      "photo": "2024-12-P6290481CHO-scaled-e1692877360328.jpg",
+      "skills": [
+        "Obchodní právo",
+        "Občanské právo",
+        "Pracovní právo"
+      ],
+      "education": "Právnická fakulta Masarykovy univerzity v Brně",
+      "areas": [
+        "Práce"
+      ],
+      "bio": [
+        "Vystudoval Právnickou fakultu Masarykovy univerzity v Brně, absolvoval zahraniční studijní programy a praxi získal jako koncipient v brněnské advokátní kanceláři.",
+        "V obchodním právu se zaměřuje na obchodní korporace, v občanském právu na závazkové vztahy. V pracovním právu zastupuje zaměstnance i zaměstnavatele ve všech oblastech.",
+        "Zakládá si na přesnosti, individuálním přístupu a neustálém vzdělávání.",
+        "Ve volném čase posiluje, jezdí na kole, hraje fotbal a cestuje."
+      ]
+    },
+    {
+      "slug": "stanislav-kadlubiec",
+      "src": "judr-stanislav-kadlubiec",
+      "group": "advokati",
+      "name": "JUDr. Stanislav Kadlubiec",
+      "role": "Advokát",
+      "photo": "2024-12-688-e1733510575452.jpg",
+      "badge": "Zakladatel kanceláře",
+      "skills": [
+        "Pracovní právo",
+        "Obchodní právo",
+        "Akvizice"
+      ],
+      "education": "Právnická fakulta Masarykovy univerzity v Brně",
+      "bio": [
+        "Jeden ze zakladatelů naší advokátní kanceláře a její dlouholetý vedoucí společník."
+      ],
+      "bioExact": true
+    },
+    {
+      "slug": "jan-starzyk",
+      "src": "judr-jan-starzyk",
+      "group": "advokati",
+      "name": "JUDr. Jan Starzyk",
+      "role": "Advokát",
+      "photo": "2024-12-144-1.jpg",
+      "badge": "Zakladatel kanceláře",
+      "skills": [
+        "Obchodní společnosti",
+        "Smlouvy",
+        "Arbitráže",
+        "Česko-polské obchodní vztahy"
+      ],
+      "education": "Právnická fakulta Univerzity Karlovy v Praze",
+      "bio": [
+        "Jeden ze zakladatelů naší advokátní kanceláře a její dlouholetý vedoucí společník."
+      ],
+      "bioExact": true
+    },
+    {
+      "slug": "matus-kmet",
+      "src": "pomuze-vam-mgr-matus-kmet",
+      "group": "polsko",
+      "name": "mgr Matúš Kmeť",
+      "role": "Advokát (radca prawny)",
+      "photo": "2025-10-thumbnail_Matuszek-2-e1765371538386.jpg",
+      "skills": [
+        "Polské právo",
+        "Obchodní právo",
+        "Obchodní společnosti",
+        "Pracovní právo"
+      ],
+      "education": "Fakulta práva a veřejné správy Jagellonské univerzity v Krakově",
+      "languages": "polsky, česky, slovensky, anglicky",
+      "membership": "Obvodní komora právních poradců v Krakově",
+      "bio": [
+        "Právní poradce (radca prawny) zapsaný v Obvodní komoře právních poradců v Krakově a absolvent Právnické fakulty Jagellonské univerzity.",
+        "Zkušenosti získal v krakovské advokátní kanceláři, kde poskytoval služby jednotlivcům, podnikatelům a společnostem z Polska, Česka, Slovenska i zemí common law a pomáhal zahraničním podnikatelům se vstupem na polský trh.",
+        "V AKKSP poskytuje běžné korporátní poradenství a podporuje klienty v obchodním a pracovním právu, zejména v přeshraničních věcech.",
+        "Ve volném čase se věnuje historii a deskovým hrám."
+      ],
+      "articles": [
+        [
+          "Úvěr nebo zápůjčka? Moc to neřešte.",
+          "../../blog/uver-nebo-zapujcka-moc-to-nereste/"
+        ],
+        [
+          "Výpočet doby zaměstnání v Polsku od roku 2026",
+          "https://aktrinec.cz/vypocet-doby-zamestnani-v-polsku-od-2026/"
+        ]
+      ]
+    },
+    {
+      "slug": "bartosz-krupa",
+      "src": "pomuze-vam-mgr-bartosz-krupa",
+      "group": "polsko",
+      "name": "mgr Bartosz Krupa",
+      "role": "Advokát",
+      "photo": "2024-12-Bartosz-Krupa.jpg",
+      "skills": [
+        "Obchodní a hospodářské právo",
+        "Stavební právo",
+        "GDPR",
+        "Právo obchodních společností"
+      ],
+      "skillsNote": "Polský právní řád",
+      "education": "Fakulta práva a veřejné správy Slezské univerzity v Katovicích",
+      "languages": "polsky, anglicky",
+      "membership": "Advokátní komora v Katovicích",
+      "bio": [
+        "Specialista na obchodní právo, obchodní smlouvy a stavební právo a odborník na implementaci GDPR.",
+        "V letech 2010–2017 spolupracoval s katovickou kanceláří ADP Popiołek, Adwokaci i Doradcy. V roce 2014 dokončil koncipientskou praxi s výborným výsledkem, byl zapsán u Advokátní komory v Katovicích a zahájil vlastní praxi.",
+        "Radí stavebním firmám, investorům, dodavatelům i subdodavatelům a řeší fungování obchodních společností. Mezi jeho projekty patří implementace GDPR, smlouvy typu „Navrhni a postav“ pro veřejné zadavatele, IT smlouvy nebo rozdělení polské pobočky mezinárodního přepravce.",
+        "Rád čte, cestuje, chodí na túry a lyžuje."
+      ]
+    },
+    {
+      "slug": "monika-sawarska",
+      "src": "pomuze-vam-mgr-monika-sawarska",
+      "group": "polsko",
+      "name": "mgr Monika Sawarska",
+      "role": "Advokát",
+      "photo": "2024-12-Monika-Sawarska.jpg",
+      "skills": [
+        "Právo obchodních společností",
+        "Obchodní a hospodářské právo",
+        "Stavební právo",
+        "Pracovní právo"
+      ],
+      "skillsNote": "Polský právní řád",
+      "education": "Fakulta práva a veřejné správy Slezské univerzity v Katovicích; MBA (Gdaňská nadace vzdělávání manažerů, RSM Erasmus University Rotterdam); postgraduální studium M&A, SGH Varšava (2010)",
+      "languages": "polsky, italsky, anglicky",
+      "membership": "Advokátní komora v Katovicích",
+      "bio": [
+        "Specializuje se na právo obchodních společností, obchodní smlouvy, pracovní a stavební právo. V letech 2004–2012 spolupracovala s kanceláří ADP v Katovicích.",
+        "Vede korporátní agendu firem ve výrobě a automobilovém průmyslu a připravuje obchodní, stavební a investiční smlouvy včetně mezinárodních.",
+        "Provedla klienty celými transakcemi M&A od první nabídky přes prověrky a jednání až po integraci, a to polské i zahraniční investory. Zastupuje i ve sporech.",
+        "Advokátní zkoušku složila s historicky první vynikající známkou v katovické komoře. Radí klientům v italštině a angličtině a věnuje se právním překladům.",
+        "Ve volném čase čte, cestuje, tančí latinskoamerické tance a učí se jazyky."
+      ]
+    },
+    {
+      "slug": "dawid-gaza",
+      "src": "pomuze-vam-mgr-dawid-gaza",
+      "group": "polsko",
+      "name": "mgr Dawid Gaza",
+      "role": "Advokát (radca prawny)",
+      "photo": "2024-12-Dawid-Gaza.jpg",
+      "skills": [
+        "Občanské právo",
+        "Právo obchodních korporací",
+        "Pojišťovací právo",
+        "Pracovní právo",
+        "Veřejné zakázky"
+      ],
+      "education": "Právnická fakulta Jagellonské univerzity v Krakově (2005); Ekonomická univerzita v Krakově (veřejné zakázky)",
+      "languages": "polsky, slovensky, anglicky",
+      "membership": "Okresní komora právních poradců v Krakově; stálý mediátor u Krajského soudu v Krakově",
+      "bio": [
+        "Specializuje se na občanské a korporátní právo, pracovní a pojišťovací právo a veřejné zakázky.",
+        "Zkušenosti s pojišťovacím právem a odškodňovacími spory získal ve spolupráci s pojišťovnami, několik let pracoval na exekutorském úřadě a dobře zná exekuční řízení.",
+        "Od roku 2013 vede vlastní praxi: odškodnění včetně pojistných nároků, vymáhání pohledávek, ochrana spotřebitelů, dědická řízení a správní právo. Má dlouholeté zkušenosti s mediací.",
+        "Ve volném čase se zajímá o historii a cestování."
+      ]
+    },
+    {
+      "slug": "roman-vecera",
+      "src": "mgr-roman-vecera",
+      "group": "koncipienti",
+      "name": "Mgr. Roman Večeřa",
+      "role": "Advokátní koncipient",
+      "photo": "2024-12-Vecera.jpg",
+      "skills": [
+        "Rodinné právo",
+        "Nemovitosti",
+        "Sousedské spory",
+        "Pracovní právo",
+        "Ochrana osobnosti"
+      ],
+      "education": "Právnická fakulta Univerzity Karlovy v Praze",
+      "areas": [
+        "Rodina",
+        "Život"
+      ],
+      "bio": [
+        "Věnuje se rodinnému právu, nemovitostem, pracovnímu právu a ochraně osobnosti.",
+        "V náročných životních situacích klienty empaticky podporuje a citlivé rodinné věci řeší s velkou pečlivostí.",
+        "Pečlivost spojuje s praktickými řešeními.",
+        "Ve volném čase posiluje, cvičí street workout, chodí na túry a plave."
+      ]
+    },
+    {
+      "slug": "vojtech-czempka",
+      "src": "mgr-vojtech-czempka",
+      "group": "koncipienti",
+      "name": "Mgr. Vojtěch Czempka",
+      "role": "Advokátní koncipient",
+      "photo": "2024-12-P8010028CHO-scaled-e1692877563580.jpg",
+      "skills": [
+        "Přestupky",
+        "Trestní právo",
+        "Vymáhání pohledávek",
+        "Smlouvy"
+      ],
+      "education": "Právnická fakulta Masarykovy univerzity v Brně",
+      "languages": "česky, anglicky",
+      "areas": [
+        "Problémy"
+      ],
+      "bio": [
+        "Zaměřuje se na obhajobu v trestních a přestupkových věcech, vymáhání pohledávek, občanskoprávní spory a ochranu oznamovatelů.",
+        "Plynulou angličtinou pomáhá anglicky mluvícím klientům.",
+        "K práci přistupuje moderně, využívá technologie a stará se o online prezentaci kanceláře a obsah webu.",
+        "Ve volném čase ho baví filozofie, východní kultura, knihy, kytara a bouldering."
+      ],
+      "articles": [
+        [
+          "Změny v regulaci psychoaktivních látek – dekriminalizace konopí",
+          "https://aktrinec.cz/zmeny-v-regulaci-psychoaktivnich-latek-dekriminalizace-konopi/"
+        ],
+        [
+          "Problematika návykových látek v dopravě a zjišťování ovlivnění řidiče",
+          "https://aktrinec.cz/problematika-navykovych-latek-v-doprave-a-zjistovani-ovlivneni-ridice/"
+        ],
+        [
+          "Reklamace bez komplikací: co byste měli vědět",
+          "https://aktrinec.cz/reklamace-bez-komplikaci-co-byste-meli-vedet/"
+        ]
+      ]
+    },
+    {
+      "slug": "zbigniew-kaleta",
+      "src": "mgr-zbigniew-kaleta",
+      "group": "koncipienti",
+      "name": "Mgr. Zbigniew Kaleta",
+      "role": "Advokátní koncipient",
+      "photo": "2024-12-P9010057CHO-scaled-e1693566630215.jpg",
+      "skills": [
+        "Polské právo",
+        "Mezinárodní obchodní právo",
+        "Právo obchodních společností",
+        "Mezinárodní právo soukromé"
+      ],
+      "education": "Fakulta práva a veřejné správy Jagellonské univerzity v Krakově",
+      "languages": "polsky, česky, slovensky, anglicky, základy ukrajinštiny",
+      "membership": "Aplikant radcowski, Okresní komora právních poradců v Krakově",
+      "bio": [
+        "Absolvoval s vyznamenáním Právnickou fakultu Jagellonské univerzity a praxi získal v kancelářích v Polsku, Česku a na Slovensku.",
+        "Připravuje dvojjazyčné právní dokumenty a věnuje se obchodnímu a korporátnímu právu od založení přes správu a compliance až po likvidaci společností.",
+        "Řeší přeshraniční vymáhání pohledávek včetně restrukturalizace, insolvence a exekuce, pobyt a přístup na trh práce cizinců v Polsku, přeshraniční dědictví a ochranu spotřebitele.",
+        "Ve volném čase ho baví historie, architektura, fotografie, kytara a příroda."
+      ],
+      "articles": [
+        [
+          "Odpovědnost polského podnikatele – OSVČ za závazky a společné jmění manželů",
+          "https://aktrinec.cz/odpovednost-polskeho-podnikatele-osvc-za-zavazky-a-spolecne-jmeni-manzelu/"
+        ],
+        [
+          "Jak efektivně vymáhat pohledávky v Polsku?",
+          "https://aktrinec.cz/jak-efektivne-vymahat-pohledavky-v-polsku/"
+        ],
+        [
+          "Polský IP Box: Jak mohou čeští podnikatelé legálně snížit daň z inovací na 5 %",
+          "https://aktrinec.cz/polsky-ip-box-jak-mohou-cesti-podnikatele-legalne-snizit-dan-z-inovaci-na-5/"
+        ]
+      ]
+    },
+    {
+      "slug": "nada-gulisova",
+      "group": "kancelar",
+      "noProfile": true,
+      "name": "Naďa Gulisová",
+      "role": "Odborná asistentka",
+      "photo": "2024-12-Gulisova.jpg"
+    },
+    {
+      "slug": "monika-vojtova",
+      "src": "monika-vojtova",
+      "group": "kancelar",
+      "name": "Monika Vojtová",
+      "role": "Odborná asistentka",
+      "photo": "2024-12-Vojtova.jpg",
+      "skills": [
+        "Odškodňování pracovních úrazů a nemocí z povolání"
+      ],
+      "bio": [
+        "Specializuje se na odškodňování pracovních úrazů a nemocí z povolání a klientům pomáhá při uplatňování nároků.",
+        "Se zkušenostmi a empatií je provází administrativními a právními postupy a jednáními s pojišťovnami, zaměstnanci i zaměstnavateli. Ke každému přistupuje individuálně.",
+        "Ve volném čase cestuje, jezdí na kole, plave a tráví čas s rodinou na chalupě."
+      ]
+    },
+    {
+      "slug": "beata-motykova",
+      "src": "beata-motykova",
+      "group": "kancelar",
+      "name": "Beata Motyková",
+      "role": "Odborná asistentka",
+      "photo": "2024-12-Motykova.jpg",
+      "bio": [
+        "Stará se o administrativní podporu právního týmu a plynulý chod kanceláře: podklady pro fakturaci, poštu, schůzky a každodenní agendu.",
+        "Podporuje právníky i klienty i v náročných situacích, s organizačními a komunikačními schopnostmi, které kancelář potřebuje.",
+        "Ve volném čase čte, cestuje a objevuje přírodu; kynologie ji učí trpělivosti."
+      ]
+    },
+    {
+      "slug": "ester-karasova",
+      "group": "kancelar",
+      "noProfile": true,
+      "name": "Ester Karasová",
+      "role": "Odborná asistentka",
+      "photo": "2024-12-Karasova.jpg"
+    },
+    {
+      "slug": "lenka-byrtusova",
+      "src": "lenka-byrtusova",
+      "group": "kancelar",
+      "name": "Lenka Byrtusová",
+      "role": "Odborná asistentka",
+      "photo": "2024-12-Byrtusova.jpg",
+      "bio": [
+        "V kanceláři pracuje od roku 1996. Má na starosti mzdy a personalistiku, odběratelské faktury a související administrativu.",
+        "Komunikuje s klienty, úřady a institucemi ve všech těchto věcech.",
+        "Ve volném čase cestuje po Česku, čte a pracuje na zahrádce."
+      ]
+    }
+  ]
+}

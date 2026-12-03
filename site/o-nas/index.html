@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>O nás · AKKSP advokátní kancelář</title>
-  <meta name="description" content="AKKSP advokátní kancelář: právní partner v Česku a Polsku s více než 30 lety zkušeností. Kdo jsme, reference a případové studie.">
+  <meta name="description" content="AKKSP advokátní kancelář: právní partner v Česku a Polsku s více než 35 lety zkušeností. Kdo jsme, reference a případové studie.">
   <meta name="robots" content="noindex">
   <meta property="og:title" content="O nás · AKKSP advokátní kancelář">
-  <meta property="og:description" content="AKKSP advokátní kancelář: právní partner v Česku a Polsku s více než 30 lety zkušeností. Kdo jsme, reference a případové studie.">
+  <meta property="og:description" content="AKKSP advokátní kancelář: právní partner v Česku a Polsku s více než 35 lety zkušeností. Kdo jsme, reference a případové studie.">
   <meta property="og:image" content="../../assets/aktrinec/2024-11-20241114_135120.jpg">
   <meta name="theme-color" content="#02182C">
   <link rel="icon" href="../../assets/brand/akksp-logo-navy.svg">
@@ -15,10 +15,10 @@
   <link rel="stylesheet" href="../../wordpress/akksp-child/assets/fonts/fonts.css">
   <link rel="preload" as="image" href="../../assets/aktrinec/2024-11-20241114_135120.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/tokens.css?v=5">
-  <link rel="stylesheet" href="../css/base.css?v=5">
-  <link rel="stylesheet" href="../css/components.css?v=7">
-  <link rel="stylesheet" href="../css/sections.css?v=10">
-  <link rel="stylesheet" href="../css/pages.css?v=10">
+  <link rel="stylesheet" href="../css/base.css?v=6">
+  <link rel="stylesheet" href="../css/components.css?v=8">
+  <link rel="stylesheet" href="../css/sections.css?v=18">
+  <link rel="stylesheet" href="../css/pages.css?v=16">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -34,6 +34,8 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="1.5"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 12.5h17"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4.6"/><path d="M2.5 24.5c0-6 4.3-10.2 9.5-10.2s9.5 4.2 9.5 10.2z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8.2 10.5v6M8.2 7.6v.1M11.8 16.5v-3.6a2.3 2.3 0 0 1 4.6 0v3.6M11.8 10.5v6"/></symbol>
 </svg>
 
@@ -50,9 +52,11 @@
         <li><a href="./" aria-current="page">O nás</a></li>
         <li><a href="../#reference">Zkušenosti</a></li>
         <li><a href="../#skoleni">Školení a workshopy</a></li>
-        <li><a href="../#aktuality">Právní poradna</a></li>
+        <li><a href="../blog/">Blog</a></li>
       </ul>
       </nav>
+      <button type="button" class="ak-nav__step ak-nav__step--prev" aria-label="Předchozí položky menu" tabindex="-1" data-nav-prev><svg class="ak-ico ak-ico--sm"><use href="#i-chevron"/></svg></button>
+      <button type="button" class="ak-nav__step ak-nav__step--next" aria-label="Další položky menu" tabindex="-1" data-nav-next><svg class="ak-ico ak-ico--sm"><use href="#i-chevron"/></svg></button>
       <button type="button" class="ak-nav__icon ak-nav__icon--m" aria-label="Hledat" aria-controls="hledani" aria-expanded="false" data-search-open><svg class="ak-ico"><use href="#i-search"/></svg></button>
     </div>
     <div class="ak-nav__tools">
@@ -96,6 +100,20 @@
       <div><dt>Pobočka</dt><dd>Průmyslová 1032<br>739 61 Třinec<br><a href="tel:+420558532496">+420 558 532 496</a></dd></div>
       <div><dt>Datová schránka</dt><dd>xvwje95<br>IČO 27787541</dd></div>
     </dl>
+    <!-- Kudy k nám: náhled mapy, Google Maps se načte až po kliknutí (bez souhlasu s cookies nic nenačítáme) -->
+    <div class="ak-drawer__map">
+      <div class="ak-drawer__map-head">
+        <h3 class="ak-h4">Kudy k nám</h3>
+        <a class="ak-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Husova%20401%2C%20739%2061%20T%C5%99inec" target="_blank" rel="noopener">Navigovat na Husova 401 <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ak-map__frame ak-drawer__frame" data-map data-map-src="https://www.google.com/maps?q=Husova%20401%2C%20739%2061%20T%C5%99inec&amp;z=16&amp;output=embed" data-map-title="Mapa: AKKSP advokátní kancelář, Husova 401, Třinec">
+        <img src="../../assets/aktrinec/2025-10-mapaak.jpg" alt="Náhled mapy: AKKSP advokátní kancelář v Třinci" loading="lazy" width="1229" height="901">
+        <div class="ak-map__load">
+          <button type="button" class="ak-btn ak-btn--primary ak-btn--sm" data-map-load><span>Zobrazit mapu</span><i class="ak-arrow-box"><svg class="ak-ico ak-ico--sm"><use href="#i-pin"/></svg></i></button>
+          <p>Mapa se načte ze služby Google Maps.</p>
+        </div>
+      </div>
+    </div>
     <!-- V WordPressu se sem vloží stávající formulář webu (shortcode v Přizpůsobit). Tady ukázka se stejnými poli. -->
     <form class="ak-form" action="#" novalidate data-contact-form data-msg-required="Vyplňte prosím toto pole." data-msg-email="Zadejte e-mail ve tvaru jmeno@domena.cz." data-msg-sent="Ukázka odeslání: na webu zprávu doručí stávající formulář kanceláře.">
       <h3 class="ak-h4">Nebo nám zanechte zprávu</h3>
@@ -125,7 +143,7 @@
       <nav class="ak-crumbs" aria-label="Drobečková navigace"><ol><li><a href="../">Hlavní stránka</a></li><li><span aria-current="page">O nás</span></li></ol></nav>
       <h1 id="page-title" class="ak-display">O nás</h1>
       <p class="ak-subhero__sub">Právní partner v&nbsp;<em>Česku a&nbsp;Polsku</em></p>
-      <p class="ak-lead">Jsme advokátní kancelář s&nbsp;více než 30&nbsp;lety zkušeností. Poskytujeme praktické, srozumitelné a&nbsp;spolehlivé právní poradenství firmám, podnikatelům i&nbsp;jednotlivcům v&nbsp;Česku i&nbsp;v&nbsp;Polsku.</p>
+      <p class="ak-lead">Jsme advokátní kancelář s&nbsp;více než 35&nbsp;lety zkušeností. Poskytujeme praktické, srozumitelné a&nbsp;spolehlivé právní poradenství firmám, podnikatelům i&nbsp;jednotlivcům v&nbsp;Česku i&nbsp;v&nbsp;Polsku.</p>
     </div>
   </div>
 </section>
@@ -134,7 +152,7 @@
 <section class="ak-why ak-why--bare ak-light ak-why--tight" aria-label="AKKSP v číslech">
   <div class="ak-wrap ak-grid ak-why__grid">
     <div class="ak-why__tiles">
-      <div class="ak-tile ak-reveal" style="--i:0"><span class="ak-why__num">30+</span><p>let zkušeností v&nbsp;právním poradenství</p></div>
+      <div class="ak-tile ak-reveal" style="--i:0"><span class="ak-why__num">35+</span><p>let zkušeností v&nbsp;právním poradenství</p></div>
       <div class="ak-tile ak-reveal" style="--i:1"><span class="ak-why__num">15+</span><p>členný tým odborníků</p></div>
       <div class="ak-tile ak-tile--accent ak-reveal" style="--i:2"><span class="ak-why__word">Česko <span class="ak-amp">&amp;</span> Polsko</span><p>znalost obou právních prostředí a&nbsp;praxe</p></div>
       <div class="ak-tile ak-reveal" style="--i:3"><span class="ak-why__word">Srozumitelně a&nbsp;prakticky</span><p>řešení s&nbsp;důrazem na výsledek</p></div>
@@ -148,7 +166,7 @@
     <div class="ak-about__text">
       <h2 id="kdo-title" class="ak-h2 ak-mask">Kdo jsme</h2>
       <p class="ak-lead">Spojujeme právní know-how, hlubokou znalost českého i&nbsp;polského prostředí a&nbsp;individuální přístup. Rozumíme byznysu, jeho výzvám i&nbsp;reálnému provozu. Proto hledáme řešení, která jsou právně správná, praktická a&nbsp;dlouhodobě udržitelná.</p>
-      <a class="ak-btn ak-btn--secondary" href="https://aktrinec.cz/nas-tym/"><span>Poznejte náš tým</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
+      <a class="ak-btn ak-btn--secondary" href="../tym/"><span>Poznejte náš tým</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
     </div>
     <div class="ak-about__img ak-reveal"><img src="../../assets/aktrinec/2025-01-schody-3.jpg" alt="Vchod do kanceláře AKKSP v Třinci" loading="lazy" width="1920" height="1049"></div>
   </div>
@@ -163,17 +181,17 @@
     </div>
     <div class="ak-refband__body">
       <ul id="ref-more" class="ak-more-host ak-refband__logos" aria-label="Klienti">
-        <li><img src="../../assets/aktrinec/2024-12-logo-tz.svg" alt="Třinecké železárny"></li>
+        <li><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-tz.svg" alt="Třinecké železárny"></li>
         <li><img src="../../assets/aktrinec/2024-12-sas_old_new_logo-e1733565767591.png" alt="Strojírny a stavby Třinec"></li>
         <li><img src="../../assets/aktrinec/2024-12-trisia_logo.svg" alt="TRISIA"></li>
         <li><img src="../../assets/aktrinec/2024-12-logotype.png" alt="ENEZA"></li>
         <li><img src="../../assets/aktrinec/2024-12-iteuro_logo-1.svg" alt="ITeuro"></li>
-        <li><img src="../../assets/aktrinec/2024-12-logo-kovona.svg" alt="KOVONA SYSTEM"></li>
+        <li><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-kovona.svg" alt="KOVONA SYSTEM"></li>
         <li><img src="../../assets/aktrinec/2024-12-logo_small-1.png" alt="Třinecká klimatizace"></li>
         <li><img src="../../assets/aktrinec/2024-12-logo-5.svg" alt="Statutární město Třinec"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/slevarny-trinec.png" alt="Slévárny Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/energetika-trinec.png" alt="ENERGETIKA TŘINEC" loading="lazy"></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-6.svg" alt="TŘINECKÁ PROJEKCE" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-6.svg" alt="TŘINECKÁ PROJEKCE" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-jap-logo.svg" alt="JAP INDUSTRIES" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-image_logo.png" alt="SGM Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-Logo-Trinecke-gastrosluzby_small.png" alt="Třinecké gastroslužby" loading="lazy"></li>
@@ -183,9 +201,9 @@
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/distribuce-tepla.png" alt="Distribuce tepla Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/jelmark.png" alt="JELMARK" loading="lazy"></li>
         <li class="ak-more-item ak-clients__crest"><img src="../../assets/aktrinec/clean/klimaprodukt.png" alt="" loading="lazy"><span class="ak-clients__name">Klimaprodukt</span></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-trineckyinzenyring_logo.svg" alt="Třinecký inženýring" class="is-tall" loading="lazy"></li>
+        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-trineckyinzenyring_logo.svg" alt="Třinecký inženýring" class="is-tall is-mono" loading="lazy"></li>
         <li class="ak-more-item ak-clients__crest"><img src="../../assets/aktrinec/clean/obec-vendryne.png" alt="" loading="lazy"><span class="ak-clients__name">Obec Vendryně</span></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-4.png" alt="STEELTEC CZ" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-4.png" alt="STEELTEC CZ" loading="lazy"></li>
       </ul>
       <div class="ak-refband__quotes">
         <figure class="ak-refband__quote ak-reveal" style="--i:0">
@@ -383,6 +401,6 @@
   <p class="ak-cookie__links"><a href="https://aktrinec.cz/wp-content/uploads/2026/04/Informace_o_pouzivani_cookies_WEB_FINAL.pdf">Zásady používání cookies</a><a href="https://aktrinec.cz/wp-content/uploads/2025/03/Informace_o_zpracovani_osobnich_udaju_WEB.pdf">Ochrana osobních údajů</a></p>
 </section>
 
-<script src="../js/site.js?v=8" defer></script>
+<script src="../js/site.js?v=14" defer></script>
 </body>
 </html>

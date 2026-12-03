@@ -23,6 +23,8 @@ design-system/           Design system (zdroj artefaktu): README = brand book, t
 site/                   Homepage (prototyp pro WordPress)
   index.html            česká verze
   pro-jednotlivce/, pro-firmy/, o-nas/  podstránky (generuje tools/make-pages.ps1 z tools/pages/*.html)
+  blog/                 Blog (stránkování po 9 článcích) a vzorový článek
+  tym/                  Náš tým: přehled a profily (generuje tools/make-team.py z tools/team.json)
   pl/, en/              jazykové mutace (generuje tools/make-lang.ps1 z tools/i18n/pl.json, en.json)
   css/tokens.css        design tokeny --ak-*
   css/base.css          základ, typografie, plochy, mřížka
@@ -38,7 +40,9 @@ tools/get-fonts.ps1     stáhne písma (OFL) jako WOFF2 do tématu
 tools/playground/       lokální testovací WordPress (blueprint + seed)
 tools/clean-logos.ps1   loga klientů s bílým pozadím -> průhledná (assets/aktrinec/clean/)
 tools/make-pages.ps1    sestaví podstránky (hlavička/patička z homepage + obsah z tools/pages/)
+tools/make-team.py      stránky týmu z tools/team.json (volá ho make-pages.ps1)
 tools/shoot.ps1         celostránkové snímky přes headless Edge
+tools/serve.py          lokální server bez cache (python tools/serve.py 4175)
 moodboard/              Moodboard fáze 1 (HTML/CSS/JS bez knihoven)
   index.html            otevřít v prohlížeči
   css/tokens.css        design tokeny (barvy z konceptu, písma, spacing, pohyb)
@@ -47,6 +51,7 @@ moodboard/              Moodboard fáze 1 (HTML/CSS/JS bez knihoven)
 assets/
   concept/              původní koncept homepage (zdroj barev a struktury)
   aktrinec/             logo, fotky týmu a interiéru staženy z aktrinec.cz
+  stock/                ilustrační fotky (Unsplash License, zdroje v ZDROJE.md)
   brand/                logo AKKSP v barevných mutacích (SVG)
 docs/
   01-zadani-a-vychodiska.md
@@ -59,11 +64,12 @@ docs/
   08-druha-vlna-pripominek.md druhá vlna připomínek (téma 1.2.0)
   09-podstranky.md      podstránky Pro jednotlivce, Pro firmy
   10-zverejneni.md      GitHub repozitář a hosting náhledu (Netlify / Cloudflare Pages)
+  11-treti-vlna-pripominek.md  třetí vlna: hero, tým 4+1, blog, profil, mapa v panelu
 ```
 
 Online náhled: **https://czempi123.github.io/akksp-web/** (GitHub Pages z větve `main`, aktualizuje se po každém pushi).
 
-Stránky: `http://localhost:4173/site/` (homepage), `/site/pro-jednotlivce/`, `/site/pro-firmy/`, `/site/o-nas/`, `/site/pl/`, `/site/en/`, `/moodboard/`. Kořen `http://localhost:4173/` přesměruje na `/site/`. `#kontakt` otevře kontaktní panel, `#cookies` cookie lištu. Parametr `?static` vypne animace (pro snímky), `#hledat` otevře vyhledávání.
+Stránky: `http://localhost:4173/site/` (homepage), `/site/pro-jednotlivce/`, `/site/pro-firmy/`, `/site/o-nas/`, `/site/blog/`, `/site/tym/`, `/site/pl/`, `/site/en/`, `/moodboard/`. Kořen `http://localhost:4173/` přesměruje na `/site/`. `#kontakt` otevře kontaktní panel, `#cookies` cookie lištu. Parametr `?static` vypne animace (pro snímky), `#hledat` otevře vyhledávání.
 
 ## Jak otevřít moodboard
 

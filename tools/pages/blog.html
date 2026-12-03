@@ -1,0 +1,50 @@
+<!-- ============================================================ ZÁHLAVÍ BLOGU -->
+<section class="ak-subhero ak-subhero--compact ak-dark" aria-labelledby="page-title">
+  <div class="ak-subhero__media" style="--pos:center 45%"><img src="../../assets/aktrinec/2024-11-bryle.jpg" alt="" fetchpriority="high"></div>
+  <div class="ak-wrap ak-subhero__content">
+    <div class="ak-subhero__text">
+      <nav class="ak-crumbs" aria-label="Drobečková navigace"><ol><li><a href="../">Hlavní stránka</a></li><li><span aria-current="page">Blog</span></li></ol></nav>
+      <h1 id="page-title" class="ak-display">Aktuálně z&nbsp;<em>právního světa.</em></h1>
+      <p class="ak-lead">Praktické rady, aktuální témata a&nbsp;právní novinky z&nbsp;Česka i&nbsp;Polska.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ VÝPIS ČLÁNKŮ
+     9 článků na stránku (místo nekonečného načítání), první 3 výrazněji.
+     Fotky jsou připnuté k pozici (1., 2., 3. místo), ne ke konkrétnímu článku.
+     Ve WordPressu: šablona archivu, posts_per_page = 9, stránkování /blog/page/2/.
+     Data níže = skutečné články z aktrinec.cz/blog (ukázka pro prototyp). -->
+<section class="ak-paper ak-section" aria-label="Články">
+  <div class="ak-wrap">
+    <div class="ak-blog" id="clanky" data-blog data-per-page="9" data-read="Číst článek" data-prev="Předchozí stránka" data-next="Další stránka" data-prev-short="Předchozí" data-next-short="Další" data-page="Stránka" data-of="Stránka {n} z {m}">
+      <div class="ak-blog__feat" data-blog-feat>
+        <div data-slot hidden><img src="../../assets/aktrinec/2024-11-stolek.jpg" alt="" width="800" height="600"></div>
+        <div data-slot hidden><img src="../../assets/aktrinec/2025-01-schody-3.jpg" alt="" loading="lazy" width="800" height="533"></div>
+        <div data-slot hidden><img src="../../assets/aktrinec/2024-11-20241114_135120.jpg" alt="" loading="lazy" width="800" height="533"></div>
+      </div>
+      <div class="ak-blog__list" data-blog-list></div>
+      <nav class="ak-pages" aria-label="Stránkování článků" data-blog-pages></nav>
+      <noscript><p class="ak-lead">Výpis článků potřebuje JavaScript. <a href="https://aktrinec.cz/blog/">Otevřít články na aktrinec.cz</a></p></noscript>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="blog-data">
+[
+  {"title": "Právní architektura nástupnictví: Jak převést firmu a neztratit kontrolu", "url": "https://aktrinec.cz/pravni-aspekty-predani-firmy/", "cat": "Nástupnictví", "excerpt": "Převod podílu je jen jedním z prvků nástupnictví."},
+  {"title": "Nástupce nestačí jmenovat: Jak oddělit vlastnictví firmy od jejího řízení", "url": "https://aktrinec.cz/vyber-nastupce-ve-firme/", "cat": "Nástupnictví", "excerpt": "Dobrý budoucí vlastník nemusí být nejlepším generálním ředitelem a schopný manažer nemusí být členem rodiny."},
+  {"title": "Generační nástupnictví nezačíná smlouvou. Začíná rozhodnutím vlastníka", "url": "https://aktrinec.cz/planovani-nastupnictvi-ve-firme/", "cat": "Nástupnictví", "excerpt": "Vlastník firmy obvykle dokáže přesně popsat zákazníky, výrobní procesy i finanční plán."},
+  {"title": "Předání firmy nové generaci: Jak úspěšně naplánovat nástupnictví", "url": "https://aktrinec.cz/predani-firmy-nove-generaci/", "cat": "Nástupnictví", "excerpt": "Předání firmy patří k nejdůležitějším rozhodnutím v životě podnikatele."},
+  {"title": "Úvěr nebo zápůjčka? Moc to neřešte.", "url": "uver-nebo-zapujcka-moc-to-nereste/", "cat": "Majetek · Obchod", "excerpt": "Někdo si chce půjčit peníze a někdo jiný mu je půjčí. Na čem záleží víc než na názvu smlouvy?"},
+  {"title": "Výpočet doby zaměstnání v Polsku od roku 2026", "url": "https://aktrinec.cz/vypocet-doby-zamestnani-v-polsku-od-2026/", "cat": "Práce v Polsku", "excerpt": "V Polsku se pro spolupráci velmi často využívají smlouvy občanskoprávního typu, například příkazní smlouva."},
+  {"title": "Odpovědnost polského podnikatele (OSVČ) za závazky a společné jmění manželů", "url": "https://aktrinec.cz/odpovednost-polskeho-podnikatele-osvc-za-zavazky-a-spolecne-jmeni-manzelu/", "cat": "Rodina a majetek", "excerpt": "Podnikání v Polsku na živnost se může dotknout i majetku, který manželé vlastní společně."},
+  {"title": "Kdo si počká, ten se (možná) dočká", "url": "https://aktrinec.cz/kdo-si-pocka-ten-se-mozna-docka-2/", "author": "Mgr. Adam Tomoszek"},
+  {"title": "CISG není název kriminálního seriálu", "url": "https://aktrinec.cz/cisg-neni-nazev-kriminalniho-serialu/", "author": "Mgr. Adam Tomoszek"},
+  {"title": "Opakování matka moudrosti, aneb i úřadům je dřívější rozhodovací praxi někdy nutné připomenout", "url": "https://aktrinec.cz/opakovani-matka-moudrosti-aneb-i-uradum-je-drivejsi-rozhodovaci-praxi-nekdy-nutne-pripomenout/", "author": "Mgr. Adam Tomoszek"},
+  {"title": "Jak efektivně vymáhat pohledávky v Polsku?", "url": "https://aktrinec.cz/jak-efektivne-vymahat-pohledavky-v-polsku/", "cat": "Polsko"},
+  {"title": "Polská Sp. z o.o. v korporátní správě: Průvodce pro české podnikatele a investory", "url": "https://aktrinec.cz/polska-sp-z-o-o-v-korporatni-sprave-pruvodce-pro-ceske-podnikatele-a-investory/", "cat": "Polsko"},
+  {"title": "Elektronický podpis a ověřený profil v Polsku", "url": "https://aktrinec.cz/elektronicky-podpis-a-overeny-profil-v-polsku/", "cat": "Polsko"},
+  {"title": "Informace o zavedení PKD 2025", "url": "https://aktrinec.cz/informace-o-zavedeni-pkd-2025/", "cat": "Polsko"}
+]
+</script>

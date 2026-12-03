@@ -60,11 +60,6 @@
 /* --- Proč AKKSP bez levého nadpisu (dlaždice přes celou šířku) ----------- */
 .ak-why--bare .ak-why__tiles { grid-column: 1 / -1; }
 
-/* --- Tým: nadpis nahoře, lidé v jedné řadě (5 a více) -------------------- */
-.ak-team--row .ak-team__head { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
-.ak-team--row .ak-team__head .ak-lead { max-width: 620px; }
-.ak-team--row .ak-team__people { grid-column: 1 / -1; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); }
-.ak-team--row .ak-person__name { font-size: 19px; }
 
 /* --- Reference: 3 karty ------------------------------------------------- */
 .ak-refs__cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -133,12 +128,14 @@
 .ak-refband__body { grid-column: 5 / 13; display: grid; gap: var(--ak-s-6); justify-items: start; padding-left: var(--ak-s-6); border-left: 1px solid var(--ak-paper-16); }
 .ak-refband__logos { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ak-s-5) var(--ak-s-6); align-items: center; padding-bottom: var(--ak-s-6); border-bottom: 1px solid var(--ak-paper-16); }
 .ak-refband__logos li { display: flex; align-items: center; justify-content: center; height: 40px; }
-.ak-refband__logos img { max-height: 30px; max-width: 100%; width: auto; filter: brightness(0) invert(1); opacity: .62; transition: opacity var(--ak-t-fast) var(--ak-ease); }
-.ak-refband__logos img:hover { opacity: 1; }
+.ak-refband__logos li { position: relative; }
+.ak-refband__logos img { max-height: 30px; max-width: 100%; width: auto; filter: brightness(0) invert(1); opacity: 1; transition: filter var(--ak-t) var(--ak-ease), transform var(--ak-t) var(--ak-ease); }
+/* loga plně bílá; při najetí zezlátnou a nadzvednou se */
+.ak-refband__logos li:hover img { filter: brightness(0) invert(83%) sepia(38%) saturate(640%) hue-rotate(335deg) brightness(102%); transform: translateY(-2px); }
 .ak-refband__logos .ak-clients__crest { gap: 10px; }
 .ak-refband__logos img.is-tall { max-height: 40px; }
-.ak-refband__logos .ak-clients__crest .ak-clients__name { opacity: 1; color: var(--ak-paper-72); }
-.ak-refband__logos .ak-clients__name { color: var(--ak-paper); opacity: .62; text-align: center; white-space: normal; line-height: 1.3; }
+.ak-refband__logos .ak-clients__crest .ak-clients__name { opacity: 1; color: var(--ak-paper); }
+.ak-refband__logos .ak-clients__name { color: var(--ak-paper); opacity: 1; text-align: center; white-space: normal; line-height: 1.3; }
 .ak-refband__quotes { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ak-s-6); }
 .ak-refband__quote { display: grid; gap: var(--ak-s-3); align-content: start; }
 .ak-refband__quote blockquote p { font-family: var(--ak-serif); font-size: 19px; line-height: 1.5; color: var(--ak-paper); }
@@ -157,12 +154,7 @@
 .ak-map__addr dt { font-family: var(--ak-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ak-ink-44); }
 .ak-map__addr dd { margin: 4px 0 0; font-family: var(--ak-serif); font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--ak-ink); }
 .ak-map__actions { display: flex; flex-wrap: wrap; gap: var(--ak-s-3); }
-.ak-map__frame { grid-column: 6 / 13; position: relative; overflow: hidden; border-radius: var(--ak-r-2); aspect-ratio: 4 / 3; background: var(--ak-ink-08); box-shadow: inset 0 0 0 1px var(--ak-ink-08); }
-.ak-map__frame > img, .ak-map__frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.ak-map__frame > img { filter: saturate(.4); }
-.ak-map__load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--ak-s-3); padding: var(--ak-s-5); text-align: center;
-  background: linear-gradient(0deg, rgb(250 248 244 / .82), rgb(250 248 244 / .55)); }
-.ak-map__load p { font-size: 13px; color: var(--ak-ink-64); }
+.ak-map__grid .ak-map__frame { grid-column: 6 / 13; }
 
 /* --- Případové studie ---------------------------------------------------- */
 .ak-cases__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ak-gutter); }
@@ -218,7 +210,7 @@ a.ak-case:hover .ak-case__go, a.ak-case:focus-visible .ak-case__go { background:
    Responzivita
    ========================================================================== */
 @media (max-width: 1180px) {
-  .ak-map__info { grid-column: 1 / 6; } .ak-map__frame { grid-column: 6 / 13; }
+  .ak-map__info { grid-column: 1 / 6; } .ak-map__grid .ak-map__frame { grid-column: 6 / 13; }
   .ak-about__text { grid-column: 1 / 7; } .ak-about__img { grid-column: 7 / 13; }
   .ak-refband__head { grid-column: 1 / -1; } .ak-refband__head .ak-lead { max-width: 560px; }
   .ak-refband__body { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
@@ -229,13 +221,12 @@ a.ak-case:hover .ak-case__go, a.ak-case:focus-visible .ak-case__go { background:
   .ak-topics__list { grid-column: 1 / -1; }
   .ak-reads__head { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
   .ak-reads__list { grid-column: 1 / -1; }
-  .ak-team--row .ak-team__people { grid-template-columns: repeat(var(--cols-md, 3), minmax(0, 1fr)); }
   .ak-cases__list { grid-template-columns: minmax(0, 1fr); }
   .ak-band__in { flex-wrap: wrap; row-gap: var(--ak-s-4); }
   .ak-band p { flex: 1 1 260px; }
 }
 @media (max-width: 860px) {
-  .ak-map__info, .ak-map__frame { grid-column: 1 / -1; }
+  .ak-map__info, .ak-map__grid .ak-map__frame { grid-column: 1 / -1; }
   .ak-facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ak-story__row .ak-h3, .ak-story__text { grid-column: 1 / -1; }
   .ak-about__text, .ak-about__img { grid-column: 1 / -1; }
@@ -253,7 +244,6 @@ a.ak-case:hover .ak-case__go, a.ak-case:focus-visible .ak-case__go { background:
   .ak-reads__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ak-read { padding: var(--ak-s-4) 0; }
   .ak-refs__cards--3 { grid-template-columns: minmax(0, 1fr); }
-  .ak-team--row .ak-team__people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ak-routes__list--2 { grid-template-columns: minmax(0, 1fr); }
   .ak-band__media { position: relative; width: 100%; height: 180px; clip-path: none; z-index: 0; }
   .ak-band__in { padding-right: var(--ak-margin); flex-direction: column; align-items: flex-start; }
@@ -267,4 +257,226 @@ a.ak-case:hover .ak-case__go, a.ak-case:focus-visible .ak-case__go { background:
   .ak-case__img img { min-height: 0; aspect-ratio: 16 / 9; }
   .ak-case__body { padding: var(--ak-s-5); }
   .ak-subhero__actions .ak-btn { flex: 1 1 100%; justify-content: space-between; }
+}
+
+/* ==========================================================================
+   Třetí vlna připomínek (12/2026)
+   ========================================================================== */
+
+/* --- Životní situace: mozaika stock fotek s popisky ---------------------- */
+.ak-situations { padding: 0 0 var(--ak-section); }
+.ak-situations__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 17vw, 260px); gap: var(--ak-gutter); }
+.ak-situation { position: relative; overflow: hidden; border-radius: var(--ak-r-2); background: var(--ak-navy); isolation: isolate; }
+.ak-situation--tall { grid-row: span 2; }
+.ak-situation:nth-child(2) { grid-column: 2 / 4; }
+.ak-situation:nth-child(3) { grid-column: 2 / 4; }
+.ak-situation:nth-child(4) { grid-column: 4; grid-row: 1 / span 2; }
+.ak-situation img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 1200ms var(--ak-ease); }
+.ak-situation::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(0 22 40 / .86) 0%, rgb(0 22 40 / .35) 45%, rgb(0 22 40 / 0) 75%); }
+.ak-situation:hover img { transform: scale(1.04); }
+.ak-situation__txt { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: var(--ak-s-5); }
+.ak-situation__txt .ak-mono { color: var(--ak-gold); }
+.ak-situation__txt b { font-family: var(--ak-serif); font-size: clamp(20px, 1.1rem + .5vw, 26px); line-height: 1.2; font-weight: 600; color: var(--ak-paper); text-wrap: balance; }
+/* zlatý čtvereček z loga v rohu */
+.ak-situation__txt::before { content: ""; position: absolute; left: var(--ak-s-5); top: -2px; width: 24px; height: 2px; background: var(--ak-gold); }
+
+/* --- S čím nejčastěji pomáháme: šachovnice (liché zlaté, sudé světlé) ----- */
+.ak-chess { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(8px, 1vw, 14px); column-gap: clamp(8px, 1vw, 14px) !important; }
+.ak-chess .ak-topic { position: relative; aspect-ratio: 1; padding: clamp(14px, 1.6vw, 24px); border: 0 !important; border-radius: var(--ak-r-2); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; text-align: center;
+  background: rgb(250 248 244 / .09); box-shadow: inset 0 0 0 1px var(--ak-paper-16); transition: background-color var(--ak-t) var(--ak-ease), transform var(--ak-t) var(--ak-ease), box-shadow var(--ak-t) var(--ak-ease); }
+.ak-chess .ak-topic:nth-child(odd) { background: var(--ak-gold-soft); box-shadow: inset 0 0 0 1px var(--ak-gold); }
+.ak-chess .ak-topic:nth-child(odd) h3 { color: var(--ak-navy); }
+.ak-chess .ak-topic:nth-child(odd) p { color: rgb(0 22 40 / .72); }
+.ak-chess .ak-topic:hover { transform: translateY(-3px); }
+.ak-chess .ak-topic:nth-child(even):hover { background: rgb(250 248 244 / .15); box-shadow: inset 0 0 0 1px var(--ak-gold-40); }
+.ak-chess .ak-topic:nth-child(odd):hover { background: var(--ak-gold); }
+/* název a text na středu dlaždice, bez čísel */
+.ak-chess .ak-topic h3, .ak-chess .ak-topic p { max-width: 30ch; text-wrap: balance; }
+.ak-chess .ak-topic h3 { font-size: clamp(16px, .9rem + .55vw, 23px); }
+
+/* --- „Všechny články“ pod výpisem ---------------------------------------- */
+.ak-news__more { margin-top: var(--ak-s-7); display: flex; justify-content: center; }
+
+/* --- Profil člena týmu ---------------------------------------------------- */
+.ak-profile-hero { margin-top: var(--ak-nav-h); padding: var(--ak-s-8) 0 var(--ak-s-7); position: relative; isolation: isolate; overflow: hidden; }
+.ak-profile-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(45% 70% at 90% 10%, rgb(18 50 73 / .95), transparent 70%), radial-gradient(35% 50% at 10% 100%, rgb(226 148 33 / .1), transparent 70%); }
+.ak-profile-hero__grid { row-gap: var(--ak-s-6); align-items: end; }
+.ak-profile-hero__photo { grid-column: 1 / 5; overflow: hidden; border-radius: var(--ak-r-2); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+.ak-profile-hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
+.ak-profile-hero__main { grid-column: 6 / 13; display: grid; gap: var(--ak-s-5); justify-items: start; padding-bottom: var(--ak-s-2); }
+.ak-profile-hero__main .ak-display { font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.25rem); }
+.ak-profile-hero__role { font-family: var(--ak-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ak-gold); margin-top: calc(var(--ak-s-3) * -1); }
+/* Specializace: pruhy, které se po načtení naplní (malý detail, ne „graf“) */
+/* Specializace jako „načítání": pruh se plní po skocích jako skutečný loading
+   a vedle názvu běží procenta 0 → 100 %. Pruhy jdou postupně jeden po druhém. */
+@property --pct { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.ak-skills { width: 100%; max-width: 560px; display: grid; gap: 14px; margin: var(--ak-s-2) 0 0; padding: 0; list-style: none; }
+.ak-skill { --pct: 0; display: grid; gap: 7px; counter-reset: pct var(--pct); }
+.ak-skill__label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ak-s-4); font-size: 15px; font-weight: 500; color: var(--ak-paper); }
+.ak-skill__label::after { content: counter(pct) "\00a0%"; font-family: var(--ak-mono); font-size: 12px; font-weight: 400; letter-spacing: .04em; color: var(--ak-paper-48); font-variant-numeric: tabular-nums; transition: color 400ms var(--ak-ease); }
+.ak-skill__bar { position: relative; height: 4px; border-radius: 1px; background: var(--ak-paper-16); overflow: hidden; }
+.ak-skill__bar::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ak-gold-line), var(--ak-gold-soft)); transform: scaleX(calc(var(--pct) / 100)); transform-origin: left; }
+.ak-skill__bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 48px; left: -48px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .7), transparent); }
+.ak-skills.is-in .ak-skill { animation: ak-load 2200ms cubic-bezier(.45, 0, .25, 1) both; animation-delay: calc(250ms + var(--i, 0) * 450ms); }
+.ak-skills.is-in .ak-skill__bar::after { animation: ak-shine 900ms var(--ak-ease) both; animation-delay: calc(2450ms + var(--i, 0) * 450ms); }
+.ak-skills.is-in .ak-skill__label::after { animation: ak-done 1ms linear both; animation-delay: calc(2450ms + var(--i, 0) * 450ms); }
+@keyframes ak-load { 0% { --pct: 0; } 14% { --pct: 9; } 26% { --pct: 27; } 38% { --pct: 31; } 52% { --pct: 58; } 63% { --pct: 64; } 78% { --pct: 86; } 90% { --pct: 97; } 100% { --pct: 100; } }
+@keyframes ak-shine { to { left: 100%; } }
+@keyframes ak-done { to { color: var(--ak-gold); } }
+@media (prefers-reduced-motion: reduce) {
+  .ak-skill, .ak-skills.is-in .ak-skill { --pct: 100; animation: none; }
+  .ak-skills.is-in .ak-skill__bar::after { animation: none; }
+}
+.ak-profile-hero__contact { display: flex; flex-wrap: wrap; gap: var(--ak-s-3); margin-top: var(--ak-s-2); }
+
+.ak-profile__grid { row-gap: var(--ak-s-7); align-items: start; }
+.ak-profile__bio { grid-column: 1 / 8; display: grid; gap: var(--ak-s-5); }
+.ak-profile__bio p { font-family: var(--ak-serif); font-size: clamp(1.1875rem, 1.05rem + .4vw, 1.4375rem); line-height: 1.6; color: var(--ak-ink-body); }
+.ak-profile__bio p:first-of-type::first-letter { float: left; font-size: 3.4em; line-height: .9; padding: 6px 10px 0 0; font-weight: 600; color: var(--ak-ink); }
+.ak-profile__quote { margin: var(--ak-s-3) 0; padding: var(--ak-s-4) 0 var(--ak-s-4) var(--ak-s-5); border-left: 2px solid var(--ak-gold); font-family: var(--ak-serif); font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); line-height: 1.3; font-weight: 600; color: var(--ak-ink); }
+/* Vzdělání a další údaje: méně nápadně vpravo */
+.ak-profile__side { grid-column: 9 / 13; display: grid; gap: var(--ak-s-6); padding-left: var(--ak-s-5); border-left: 1px solid var(--ak-ink-14); }
+.ak-profile__side h2 { font-family: var(--ak-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ak-ink-44); margin-bottom: 10px; }
+.ak-profile__side p, .ak-profile__side li { font-size: 14px; line-height: 1.55; color: var(--ak-ink-64); }
+.ak-profile__side ul { display: grid; gap: 6px; }
+.ak-profile__side a { color: var(--ak-ink); text-decoration: underline; text-decoration-color: var(--ak-ink-14); text-underline-offset: 3px; transition: text-decoration-color var(--ak-t-fast) var(--ak-ease); }
+.ak-profile__side a:hover { text-decoration-color: var(--ak-gold-line); }
+.ak-profile__reads { display: grid; gap: 0; }
+.ak-profile__reads a { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: var(--ak-s-3); align-items: center; padding: 12px 0; border-top: 1px solid var(--ak-ink-14); text-decoration: none !important; font-family: var(--ak-serif); font-size: 16px; font-weight: 600; line-height: 1.3; }
+.ak-profile__reads a .ak-ico { color: var(--ak-amber); transition: transform var(--ak-t) var(--ak-ease); }
+.ak-profile__reads a:hover .ak-ico { transform: translateX(3px); }
+
+/* --- Blog: 9 článků na stránku, první 3 s obrázkem připnutým k pozici ------ */
+.ak-blog { scroll-margin-top: calc(var(--ak-nav-h) + 24px); }
+.ak-blog__feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ak-gutter); }
+.ak-bpost--feat { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--ak-r-2); background: var(--ak-paper); box-shadow: inset 0 0 0 1px var(--ak-ink-08); transition: box-shadow var(--ak-t) var(--ak-ease), transform var(--ak-t) var(--ak-ease); }
+.ak-bpost--feat:hover { box-shadow: inset 0 0 0 1px var(--ak-ink-44), 0 18px 40px -24px rgb(10 14 69 / .35); transform: translateY(-2px); }
+.ak-bpost__img { display: block; overflow: hidden; background: var(--ak-navy); }
+.ak-bpost__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform var(--ak-t-slow) var(--ak-ease); }
+.ak-bpost--feat:hover .ak-bpost__img img { transform: scale(1.03); }
+.ak-bpost__body { flex: 1; display: flex; flex-direction: column; gap: var(--ak-s-3); padding: var(--ak-s-5); }
+.ak-bpost--feat .ak-h3 { font-size: clamp(20px, 1rem + .45vw, 24px); line-height: 1.25; text-wrap: balance; }
+.ak-bpost--feat .ak-h3 a::after { content: ""; position: absolute; inset: 0; }
+.ak-bpost--feat .ak-h3 a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--ak-t) var(--ak-ease); }
+.ak-bpost--feat:hover .ak-h3 a { background-size: 100% 1px; }
+.ak-bpost--feat .ak-link { margin-top: auto; align-self: flex-start; }
+.ak-bpost .ak-mono { color: var(--ak-amber); }
+.ak-blog__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ak-gutter); margin-top: var(--ak-s-7); }
+.ak-blog__list .ak-bpost { position: relative; display: flex; flex-direction: column; gap: 10px; padding: var(--ak-s-5) 0 var(--ak-s-6); border-top: 1px solid var(--ak-ink-14); }
+.ak-bpost__title { font-family: var(--ak-serif); font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; color: var(--ak-ink); padding-right: 48px; }
+.ak-bpost__title a::after { content: ""; position: absolute; inset: 0; }
+.ak-bpost__title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--ak-t) var(--ak-ease); }
+.ak-blog__list .ak-bpost:hover .ak-bpost__title a { background-size: 100% 1px; }
+.ak-bpost__go { position: absolute; top: var(--ak-s-5); right: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--ak-r-1); box-shadow: inset 0 0 0 1px var(--ak-ink-14); color: var(--ak-ink);
+  transition: background-color var(--ak-t-inv) var(--ak-ease), color var(--ak-t-inv) var(--ak-ease), box-shadow var(--ak-t-inv) var(--ak-ease); }
+.ak-blog__list .ak-bpost:hover .ak-bpost__go { background: var(--ak-navy); color: var(--ak-gold); box-shadow: inset 0 0 0 1px var(--ak-navy); }
+.ak-blog__list .ak-bpost::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--ak-gold); transition: width var(--ak-t) var(--ak-ease); }
+.ak-blog__list .ak-bpost:hover::before { width: 64px; }
+/* Stránkování */
+.ak-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--ak-s-4) var(--ak-gutter); margin-top: var(--ak-s-7); padding-top: var(--ak-s-6); border-top: 1px solid var(--ak-ink-14); }
+.ak-pages:empty { display: none; }
+.ak-pages__side { display: flex; }
+.ak-pages__side--end { justify-content: flex-end; }
+.ak-pages__nums { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ak-s-2); }
+.ak-pages__btn { min-width: 44px; height: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: var(--ak-r-1); font-family: var(--ak-mono); font-size: 14px; font-weight: 500; color: var(--ak-ink); box-shadow: inset 0 0 0 1px var(--ak-ink-14);
+  transition: background var(--ak-t-fast) var(--ak-ease), color var(--ak-t-fast) var(--ak-ease), box-shadow var(--ak-t-fast) var(--ak-ease); }
+.ak-pages__btn--wide { padding: 0 var(--ak-s-4); font-family: var(--ak-sans); font-weight: 600; }
+a.ak-pages__btn:hover, a.ak-pages__btn:focus-visible { background: var(--ak-navy); color: var(--ak-gold); box-shadow: inset 0 0 0 1px var(--ak-navy); }
+.ak-pages__btn[aria-current] { background: var(--ak-gold-soft); color: var(--ak-navy); box-shadow: inset 0 0 0 1px var(--ak-gold); }
+.ak-pages__btn.is-disabled { opacity: .35; }
+.ak-pages__info { grid-column: 1 / -1; text-align: center; font-family: var(--ak-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ak-ink-44); }
+
+/* --- Článek: ukazatel přečtení + text ------------------------------------- */
+.ak-progress { position: fixed; z-index: 101; left: 0; right: 0; top: var(--ak-nav-h-scrolled); height: 3px; background: rgb(0 22 40 / .08); pointer-events: none; }
+.ak-progress__bar { position: absolute; inset: 0; background: linear-gradient(90deg, var(--ak-gold-line), var(--ak-gold)); transform: scaleX(0); transform-origin: left; }
+.ak-progress-pill { position: fixed; z-index: 90; right: var(--ak-s-5); bottom: var(--ak-s-5); display: grid; grid-template-columns: auto auto; align-items: center; gap: 4px 12px; padding: 10px 16px 10px 12px;
+  border-radius: var(--ak-r-2); background: var(--ak-navy); color: var(--ak-paper); box-shadow: inset 0 0 0 1px var(--ak-gold-40), 0 16px 40px -16px rgb(0 10 20 / .5);
+  opacity: 0; transform: translateY(12px); transition: opacity var(--ak-t) var(--ak-ease), transform var(--ak-t) var(--ak-ease); pointer-events: none; }
+.ak-progress-pill.is-on { opacity: 1; transform: none; }
+.ak-progress-pill__ring { width: 34px; height: 34px; grid-row: 1 / span 2; border-radius: 50%;
+  background: conic-gradient(var(--ak-gold) calc(var(--p, 0) * 360deg), var(--ak-paper-16) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
+.ak-progress-pill b { font-family: var(--ak-mono); font-size: 14px; font-weight: 500; color: var(--ak-gold-soft); line-height: 1; }
+.ak-progress-pill small { font-size: 12px; line-height: 1; color: var(--ak-paper-72); }
+.ak-progress-pill.is-done b { color: var(--ak-gold); }
+.ak-article__head { row-gap: var(--ak-s-4); }
+.ak-article__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--ak-s-5); font-family: var(--ak-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ak-paper-72); }
+.ak-article__meta a { color: var(--ak-gold); }
+.ak-article__grid { row-gap: var(--ak-s-7); align-items: start; }
+.ak-article__body { grid-column: 3 / 10; display: grid; gap: var(--ak-s-5); font-size: 18px; line-height: 1.75; color: var(--ak-ink-body); }
+.ak-article__body h2 { font-family: var(--ak-serif); font-size: clamp(1.5rem, 1.25rem + .7vw, 2rem); line-height: 1.2; letter-spacing: -0.012em; color: var(--ak-ink); margin-top: var(--ak-s-5); }
+.ak-article__body .ak-lead { font-size: 21px; line-height: 1.6; color: var(--ak-ink); }
+.ak-article__body ul { display: grid; gap: 8px; padding-left: 0; }
+.ak-article__body li { position: relative; padding-left: 20px; }
+.ak-article__body li::before { content: ""; position: absolute; left: 0; top: calc(.875em - 3px); width: 7px; height: 7px; background: var(--ak-gold-line); }
+.ak-article__body blockquote { padding: var(--ak-s-4) var(--ak-s-5); border-left: 2px solid var(--ak-gold); background: var(--ak-paper); font-family: var(--ak-serif); font-size: 21px; line-height: 1.45; color: var(--ak-ink); }
+.ak-article__aside { grid-column: 10 / 13; position: sticky; top: calc(var(--ak-nav-h) + 32px); display: grid; gap: var(--ak-s-4); padding-left: var(--ak-s-5); border-left: 1px solid var(--ak-ink-14); }
+.ak-article__author { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+.ak-article__author img { grid-row: 1 / span 2; width: 56px; height: 56px; border-radius: var(--ak-r-1); object-fit: cover; object-position: center 20%; }
+.ak-article__author b { font-family: var(--ak-serif); font-size: 17px; color: var(--ak-ink); }
+.ak-article__author span { font-size: 13px; color: var(--ak-ink-64); }
+.ak-article__aside p { font-size: 14px; line-height: 1.55; color: var(--ak-ink-64); }
+.ak-article__aside .ak-btn { justify-self: start; }
+
+@media (max-width: 1180px) {
+  .ak-profile-hero__photo { grid-column: 1 / 6; } .ak-profile-hero__main { grid-column: 6 / 13; }
+  .ak-profile__bio { grid-column: 1 / 9; } .ak-profile__side { grid-column: 9 / 13; }
+  .ak-article__body { grid-column: 1 / 9; } .ak-article__aside { grid-column: 9 / 13; }
+  .ak-situations__list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 240px; }
+  .ak-situation--tall { grid-row: auto; }
+  .ak-situation:nth-child(2), .ak-situation:nth-child(3), .ak-situation:nth-child(4) { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 860px) {
+  .ak-profile-hero { padding-top: var(--ak-s-6); }
+  .ak-profile-hero__photo { grid-column: 1 / -1; max-width: 360px; }
+  .ak-profile-hero__main, .ak-profile__bio, .ak-profile__side { grid-column: 1 / -1; }
+  .ak-profile__side { padding-left: 0; border-left: 0; padding-top: var(--ak-s-5); border-top: 1px solid var(--ak-ink-14); }
+  .ak-article__body, .ak-article__aside { grid-column: 1 / -1; }
+  .ak-article__aside { position: static; padding-left: 0; border-left: 0; padding-top: var(--ak-s-5); border-top: 1px solid var(--ak-ink-14); }
+  .ak-article__body { font-size: 17px; }
+  .ak-blog__feat { grid-template-columns: minmax(0, 1fr); }
+  .ak-blog__list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--ak-s-6); }
+  .ak-chess .ak-topic p { display: none; }
+  .ak-progress { top: var(--ak-nav-h-scrolled); }
+}
+@media (max-width: 640px) {
+  .ak-pages { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--ak-s-2); }
+  .ak-pages__btn--wide { padding: 0 12px; }
+  .ak-pages__btn--wide span { display: none; }
+  .ak-situations__list { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 220px; }
+  .ak-chess .ak-topic h3 { font-size: 15px; line-height: 1.2; hyphens: auto; }
+  .ak-progress-pill { right: 16px; bottom: 16px; }
+}
+
+/* ==========================================================================
+   Náš tým (přehled) + doplňky profilu (12/2026)
+   ========================================================================== */
+/* rychlá navigace po skupinách: textová lišta, drží se pod menu, aktuální skupina zlatě podtržená */
+.ak-team-nav { position: sticky; top: var(--ak-nav-h-scrolled); z-index: 5; margin: 0 0 var(--ak-s-7); background: color-mix(in srgb, var(--ak-paper) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--ak-ink-14); }
+.ak-team-nav__in { display: flex; gap: var(--ak-s-6); overflow-x: auto; scrollbar-width: none; }
+.ak-team-nav__in::-webkit-scrollbar { display: none; }
+.ak-team-nav__link { position: relative; flex: none; padding: var(--ak-s-4) 0; font-size: 15px; font-weight: 600; color: var(--ak-ink-64); white-space: nowrap; transition: color var(--ak-t-fast) var(--ak-ease); }
+.ak-team-nav__link sup { margin-left: 4px; font-family: var(--ak-mono); font-size: 11px; font-weight: 500; color: var(--ak-amber); vertical-align: super; }
+.ak-team-nav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ak-gold); transform: scaleX(0); transform-origin: left; transition: transform var(--ak-t) var(--ak-ease); }
+.ak-team-nav__link:hover, .ak-team-nav__link:focus-visible, .ak-team-nav__link.is-active { color: var(--ak-ink); }
+.ak-team-nav__link:hover::after, .ak-team-nav__link.is-active::after { transform: scaleX(1); }
+.ak-team-group { scroll-margin-top: calc(var(--ak-nav-h) + 72px); padding-top: var(--ak-s-6); border-top: 1px solid var(--ak-ink-14); }
+.ak-team-group + .ak-team-group { margin-top: var(--ak-s-8); }
+.ak-team-nav + .ak-team-group { padding-top: 0; border-top: 0; }
+.ak-team-group__title { margin-bottom: var(--ak-s-6); }
+.ak-team-group__people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ak-s-6) var(--ak-gutter); }
+.ak-team-group .ak-person__name { font-size: 18px; }
+.ak-person__skills { display: block; margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--ak-ink-64); }
+.ak-person--static img { filter: saturate(.35) contrast(1.02); }
+/* profil: zakladatel, poznámka nad specializacemi */
+.ak-profile-hero__badge { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ak-paper); margin-top: calc(var(--ak-s-2) * -1); }
+.ak-profile-hero__badge::before { content: ""; width: 8px; height: 8px; background: var(--ak-gold); }
+.ak-skills__note { font-family: var(--ak-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ak-paper-72); margin-bottom: calc(var(--ak-s-3) * -1); }
+@media (max-width: 1180px) {
+  .ak-team-group__people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .ak-team-group__people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ak-s-5) var(--ak-s-4); }
+  .ak-team-group .ak-person__name { font-size: 17px; }
+  .ak-team-nav__in { gap: var(--ak-s-5); }
 }

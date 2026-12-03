@@ -14,7 +14,7 @@ $png = Join-Path $OutDir "$Name.png"
 $sep = if ($Url -match '\?') { '&' } else { '?' }
 # Edge neumi zapsat snimek do cesty s diakritikou -> nejdriv do TEMP, pak presunout
 $tmp = Join-Path $env:TEMP "akksp-shot-$([guid]::NewGuid().ToString('N')).png"
-Start-Process -FilePath $edge -Wait -ArgumentList "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--virtual-time-budget=6000", "--window-size=$Width,$Height", "--screenshot=$tmp", "$Url${sep}r=$(Get-Random)"
+Start-Process -FilePath $edge -Wait -ArgumentList "--headless=new", "--user-data-dir=$env:TEMP\akksp-edge-$([guid]::NewGuid().ToString('N'))", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--virtual-time-budget=6000", "--window-size=$Width,$Height", "--screenshot=$tmp", "$Url${sep}r=$(Get-Random)"
 if (-not (Test-Path $tmp)) { throw "Edge did not write the screenshot" }
 Move-Item $tmp $png -Force
 Get-ChildItem $OutDir -Filter "$Name-*.jpg" | Remove-Item -Force

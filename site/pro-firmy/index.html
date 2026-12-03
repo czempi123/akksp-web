@@ -15,10 +15,10 @@
   <link rel="stylesheet" href="../../wordpress/akksp-child/assets/fonts/fonts.css">
   <link rel="preload" as="image" href="../../assets/aktrinec/2025-01-schody-3.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/tokens.css?v=5">
-  <link rel="stylesheet" href="../css/base.css?v=5">
-  <link rel="stylesheet" href="../css/components.css?v=7">
-  <link rel="stylesheet" href="../css/sections.css?v=10">
-  <link rel="stylesheet" href="../css/pages.css?v=10">
+  <link rel="stylesheet" href="../css/base.css?v=6">
+  <link rel="stylesheet" href="../css/components.css?v=8">
+  <link rel="stylesheet" href="../css/sections.css?v=18">
+  <link rel="stylesheet" href="../css/pages.css?v=16">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -34,6 +34,8 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="1.5"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 12.5h17"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4.6"/><path d="M2.5 24.5c0-6 4.3-10.2 9.5-10.2s9.5 4.2 9.5 10.2z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8.2 10.5v6M8.2 7.6v.1M11.8 16.5v-3.6a2.3 2.3 0 0 1 4.6 0v3.6M11.8 10.5v6"/></symbol>
 </svg>
 
@@ -50,9 +52,11 @@
         <li><a href="../o-nas/">O nás</a></li>
         <li><a href="../#reference">Zkušenosti</a></li>
         <li><a href="../#skoleni">Školení a workshopy</a></li>
-        <li><a href="../#aktuality">Právní poradna</a></li>
+        <li><a href="../blog/">Blog</a></li>
       </ul>
       </nav>
+      <button type="button" class="ak-nav__step ak-nav__step--prev" aria-label="Předchozí položky menu" tabindex="-1" data-nav-prev><svg class="ak-ico ak-ico--sm"><use href="#i-chevron"/></svg></button>
+      <button type="button" class="ak-nav__step ak-nav__step--next" aria-label="Další položky menu" tabindex="-1" data-nav-next><svg class="ak-ico ak-ico--sm"><use href="#i-chevron"/></svg></button>
       <button type="button" class="ak-nav__icon ak-nav__icon--m" aria-label="Hledat" aria-controls="hledani" aria-expanded="false" data-search-open><svg class="ak-ico"><use href="#i-search"/></svg></button>
     </div>
     <div class="ak-nav__tools">
@@ -96,6 +100,20 @@
       <div><dt>Pobočka</dt><dd>Průmyslová 1032<br>739 61 Třinec<br><a href="tel:+420558532496">+420 558 532 496</a></dd></div>
       <div><dt>Datová schránka</dt><dd>xvwje95<br>IČO 27787541</dd></div>
     </dl>
+    <!-- Kudy k nám: náhled mapy, Google Maps se načte až po kliknutí (bez souhlasu s cookies nic nenačítáme) -->
+    <div class="ak-drawer__map">
+      <div class="ak-drawer__map-head">
+        <h3 class="ak-h4">Kudy k nám</h3>
+        <a class="ak-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Husova%20401%2C%20739%2061%20T%C5%99inec" target="_blank" rel="noopener">Navigovat na Husova 401 <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ak-map__frame ak-drawer__frame" data-map data-map-src="https://www.google.com/maps?q=Husova%20401%2C%20739%2061%20T%C5%99inec&amp;z=16&amp;output=embed" data-map-title="Mapa: AKKSP advokátní kancelář, Husova 401, Třinec">
+        <img src="../../assets/aktrinec/2025-10-mapaak.jpg" alt="Náhled mapy: AKKSP advokátní kancelář v Třinci" loading="lazy" width="1229" height="901">
+        <div class="ak-map__load">
+          <button type="button" class="ak-btn ak-btn--primary ak-btn--sm" data-map-load><span>Zobrazit mapu</span><i class="ak-arrow-box"><svg class="ak-ico ak-ico--sm"><use href="#i-pin"/></svg></i></button>
+          <p>Mapa se načte ze služby Google Maps.</p>
+        </div>
+      </div>
+    </div>
     <!-- V WordPressu se sem vloží stávající formulář webu (shortcode v Přizpůsobit). Tady ukázka se stejnými poli. -->
     <form class="ak-form" action="#" novalidate data-contact-form data-msg-required="Vyplňte prosím toto pole." data-msg-email="Zadejte e-mail ve tvaru jmeno@domena.cz." data-msg-sent="Ukázka odeslání: na webu zprávu doručí stávající formulář kanceláře.">
       <h3 class="ak-h4">Nebo nám zanechte zprávu</h3>
@@ -188,19 +206,19 @@
       <figure class="ak-ref ak-card ak-reveal" style="--i:1">
         <svg class="ak-ref__q" aria-hidden="true"><use href="#i-quote"/></svg>
         <blockquote><p>Chtěla bych tímto velmi poděkovat paní advokátce Mgr. Dorotě Filipczyk za poskytnuté služby při likvidaci obchodní společnosti v&nbsp;Polsku.</p></blockquote>
-        <figcaption class="ak-ref__who"><span class="ak-ref__badge ak-ref__badge--mono" aria-hidden="true">DŠ</span><span><b>Dagmar Šefčíková</b><span class="ak-mono">Likvidace společnosti v Polsku</span></span></figcaption>
+        <figcaption class="ak-ref__who"><span class="ak-ref__badge ak-ref__badge--person" aria-hidden="true"><svg><use href="#i-person"/></svg></span><span><b>Dagmar Šefčíková</b><span class="ak-mono">Likvidace společnosti v Polsku</span></span></figcaption>
       </figure>
       <figure class="ak-ref ak-card ak-reveal" style="--i:2" data-todo="Ukázková reference z konceptu">
         <svg class="ak-ref__q" aria-hidden="true"><use href="#i-quote"/></svg>
         <blockquote><p>Kancelář AKKSP nám pomohla s&nbsp;přeshraničním obchodem s&nbsp;Polskem. Velmi si vážíme odbornosti, flexibility a&nbsp;osobního přístupu celého týmu.</p></blockquote>
-        <figcaption class="ak-ref__who"><span class="ak-ref__badge ak-ref__badge--mono" aria-hidden="true">CFO</span><span><b>Finanční ředitel</b><span class="ak-mono">Střední podnik</span></span></figcaption>
+        <figcaption class="ak-ref__who"><span class="ak-ref__badge ak-ref__badge--person" aria-hidden="true"><svg><use href="#i-person"/></svg></span><span><b>Finanční ředitel</b><span class="ak-mono">Střední podnik</span></span></figcaption>
       </figure>
     </div>
     <div class="ak-clients ak-clients--center">
       <!-- „Další reference“ odkryje další položky přímo v této řadě (samostatná stránka referencí nebude) -->
       <span class="ak-mono">Reference</span>
       <ul id="ref-more" class="ak-more-host">
-        <li><img src="../../assets/aktrinec/2024-12-logo-tz.svg" alt="Třinecké železárny"></li>
+        <li><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-tz.svg" alt="Třinecké železárny"></li>
         <li><img src="../../assets/aktrinec/2024-12-logotype.png" alt="ENEZA"></li>
         <li><img src="../../assets/aktrinec/2024-12-trisia_logo.svg" alt="TRISIA"></li>
         <li><img src="../../assets/aktrinec/2024-12-iteuro_logo-1.svg" alt="ITEURO"></li>
@@ -208,8 +226,8 @@
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-sas_old_new_logo-e1733565767591.png" alt="Strojírny a stavby Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/slevarny-trinec.png" alt="Slévárny Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/energetika-trinec.png" alt="ENERGETIKA TŘINEC" loading="lazy"></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-6.svg" alt="TŘINECKÁ PROJEKCE" loading="lazy"></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-kovona.svg" alt="KOVONA SYSTEM" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-6.svg" alt="TŘINECKÁ PROJEKCE" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-kovona.svg" alt="KOVONA SYSTEM" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-jap-logo.svg" alt="JAP INDUSTRIES" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-image_logo.png" alt="SGM Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-Logo-Trinecke-gastrosluzby_small.png" alt="Třinecké gastroslužby" loading="lazy"></li>
@@ -220,9 +238,9 @@
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/jelmark.png" alt="JELMARK" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-5.svg" alt="Statutární město Třinec" loading="lazy"></li>
         <li class="ak-more-item ak-clients__crest"><img src="../../assets/aktrinec/clean/klimaprodukt.png" alt="" loading="lazy"><span class="ak-clients__name">Klimaprodukt</span></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-trineckyinzenyring_logo.svg" alt="Třinecký inženýring" class="is-tall" loading="lazy"></li>
+        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-trineckyinzenyring_logo.svg" alt="Třinecký inženýring" class="is-tall is-mono" loading="lazy"></li>
         <li class="ak-more-item ak-clients__crest"><img src="../../assets/aktrinec/clean/obec-vendryne.png" alt="" loading="lazy"><span class="ak-clients__name">Obec Vendryně</span></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-4.png" alt="STEELTEC CZ" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-4.png" alt="STEELTEC CZ" loading="lazy"></li>
       </ul>
     </div>
   </div>
@@ -266,14 +284,14 @@
         <h2 id="tym-title" class="ak-h2 ak-mask">Náš tým</h2>
         <p class="ak-lead" style="margin-top:16px">Zkušení advokáti se zaměřením na obchodní a&nbsp;korporátní právo, pracovní právo a&nbsp;přeshraniční podnikání.</p>
       </div>
-      <a class="ak-btn ak-btn--secondary" href="https://aktrinec.cz/nas-tym/"><span>Zobrazit celý tým</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
+      <a class="ak-btn ak-btn--secondary" href="../tym/"><span>Zobrazit celý tým</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
     </div>
     <div class="ak-team__people">
-      <a class="ak-person ak-reveal" style="--i:0" href="https://aktrinec.cz/nas-tym/mgr-dorota-filipczyk/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6290544CHO-scaled-e1692876639242.jpg" alt="Mgr. Dorota Filipczyk" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Dorota Filipczyk</span><span class="ak-mono">Advokát</span></a>
-      <a class="ak-person ak-reveal" style="--i:1" href="https://aktrinec.cz/nas-tym/mgr-ondrej-kadlubiec/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-182-1.jpg" alt="Mgr. Ondřej Kadlubiec" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Ondřej Kadlubiec</span><span class="ak-mono">Advokát</span></a>
-      <a class="ak-person ak-reveal" style="--i:2" href="https://aktrinec.cz/nas-tym/judr-jana-kantorova/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-Kantorova.jpg" alt="JUDr. Jana Kantorová" loading="lazy" width="600" height="750"></span><span class="ak-person__name">JUDr. Jana Kantorová</span><span class="ak-mono">Advokát</span></a>
-      <a class="ak-person ak-reveal" style="--i:3" href="https://aktrinec.cz/nas-tym/mgr-adam-tomoszek/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6200448CHO-scaled-e1692877048784.jpg" alt="Mgr. Adam Tomoszek" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Adam Tomoszek</span><span class="ak-mono">Advokát</span></a>
-      <a class="ak-person ak-reveal" style="--i:4" href="https://aktrinec.cz/nas-tym/mgr-jakub-mrozek/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6290481CHO-scaled-e1692877360328.jpg" alt="Mgr. Jakub Mrózek" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Jakub Mrózek</span><span class="ak-mono">Advokát</span></a>
+      <a class="ak-person ak-reveal" style="--i:0" href="../tym/dorota-filipczyk/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6290544CHO-scaled-e1692876639242.jpg" alt="Mgr. Dorota Filipczyk" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Dorota Filipczyk</span><span class="ak-mono">Advokát</span></a>
+      <a class="ak-person ak-reveal" style="--i:1" href="../tym/ondrej-kadlubiec/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-182-1.jpg" alt="Mgr. Ondřej Kadlubiec" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Ondřej Kadlubiec</span><span class="ak-mono">Advokát</span></a>
+      <a class="ak-person ak-reveal" style="--i:2" href="../tym/jana-kantorova/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-Kantorova.jpg" alt="JUDr. Jana Kantorová" loading="lazy" width="600" height="750"></span><span class="ak-person__name">JUDr. Jana Kantorová</span><span class="ak-mono">Advokát</span></a>
+      <a class="ak-person ak-reveal" style="--i:3" href="../tym/adam-tomoszek/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6200448CHO-scaled-e1692877048784.jpg" alt="Mgr. Adam Tomoszek" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Adam Tomoszek</span><span class="ak-mono">Advokát</span></a>
+      <a class="ak-person ak-reveal" style="--i:4" href="../tym/jakub-mrozek/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6290481CHO-scaled-e1692877360328.jpg" alt="Mgr. Jakub Mrózek" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Jakub Mrózek</span><span class="ak-mono">Advokát</span></a>
     </div>
   </div>
 </section>
@@ -388,6 +406,6 @@
   <p class="ak-cookie__links"><a href="https://aktrinec.cz/wp-content/uploads/2026/04/Informace_o_pouzivani_cookies_WEB_FINAL.pdf">Zásady používání cookies</a><a href="https://aktrinec.cz/wp-content/uploads/2025/03/Informace_o_zpracovani_osobnich_udaju_WEB.pdf">Ochrana osobních údajů</a></p>
 </section>
 
-<script src="../js/site.js?v=8" defer></script>
+<script src="../js/site.js?v=14" defer></script>
 </body>
 </html>

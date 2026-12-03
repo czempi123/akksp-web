@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="../../wordpress/akksp-child/assets/fonts/fonts.css">
   <link rel="preload" as="image" href="../../assets/aktrinec/2024-11-20241114_135120.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/tokens.css?v=5">
-  <link rel="stylesheet" href="../css/base.css?v=5">
-  <link rel="stylesheet" href="../css/components.css?v=7">
-  <link rel="stylesheet" href="../css/sections.css?v=10">
+  <link rel="stylesheet" href="../css/base.css?v=6">
+  <link rel="stylesheet" href="../css/components.css?v=8">
+  <link rel="stylesheet" href="../css/sections.css?v=18">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -36,6 +36,8 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="1.5"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3.5 12.5h17"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4.6"/><path d="M2.5 24.5c0-6 4.3-10.2 9.5-10.2s9.5 4.2 9.5 10.2z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8.2 10.5v6M8.2 7.6v.1M11.8 16.5v-3.6a2.3 2.3 0 0 1 4.6 0v3.6M11.8 10.5v6"/></symbol>
 </svg>
 
@@ -52,9 +54,11 @@
         <li><a href="#proc" data-todo="Podstránka zatím jen v češtině">About us</a></li>
         <li><a href="#reference">Experience</a></li>
         <li><a href="#skoleni">Training and workshops</a></li>
-        <li><a href="#aktuality">Legal advice</a></li>
+        <li><a href="#aktuality" data-todo="Podstránka zatím jen v češtině">Blog</a></li>
       </ul>
       </nav>
+      <button type="button" class="ak-nav__step ak-nav__step--prev" aria-label="Previous menu items" tabindex="-1" data-nav-prev><svg class="ak-ico ak-ico--sm"><use href="#i-chevron"/></svg></button>
+      <button type="button" class="ak-nav__step ak-nav__step--next" aria-label="More menu items" tabindex="-1" data-nav-next><svg class="ak-ico ak-ico--sm"><use href="#i-chevron"/></svg></button>
       <button type="button" class="ak-nav__icon ak-nav__icon--m" aria-label="Search" aria-controls="hledani" aria-expanded="false" data-search-open><svg class="ak-ico"><use href="#i-search"/></svg></button>
     </div>
     <div class="ak-nav__tools">
@@ -98,6 +102,20 @@
       <div><dt>Branch office</dt><dd>Průmyslová 1032<br>739 61 Třinec, Czechia<br><a href="tel:+420558532496">+420 558 532 496</a></dd></div>
       <div><dt>Data box (ISDS)</dt><dd>xvwje95<br>Company ID 27787541</dd></div>
     </dl>
+    <!-- Kudy k nám: náhled mapy, Google Maps se načte až po kliknutí (bez souhlasu s cookies nic nenačítáme) -->
+    <div class="ak-drawer__map">
+      <div class="ak-drawer__map-head">
+        <h3 class="ak-h4">How to find us</h3>
+        <a class="ak-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Husova%20401%2C%20739%2061%20T%C5%99inec" target="_blank" rel="noopener">Directions to Husova 401 <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ak-map__frame ak-drawer__frame" data-map data-map-src="https://www.google.com/maps?q=Husova%20401%2C%20739%2061%20T%C5%99inec&amp;z=16&amp;output=embed" data-map-title="Map: AKKSP law firm, Husova 401, Třinec">
+        <img src="../../assets/aktrinec/2025-10-mapaak.jpg" alt="Map preview: AKKSP law firm in Třinec" loading="lazy" width="1229" height="901">
+        <div class="ak-map__load">
+          <button type="button" class="ak-btn ak-btn--primary ak-btn--sm" data-map-load><span>Show map</span><i class="ak-arrow-box"><svg class="ak-ico ak-ico--sm"><use href="#i-pin"/></svg></i></button>
+          <p>The map loads from Google Maps.</p>
+        </div>
+      </div>
+    </div>
     <!-- V WordPressu se sem vloží stávající formulář webu (shortcode v Přizpůsobit). Tady ukázka se stejnými poli. -->
     <form class="ak-form" action="#" novalidate data-contact-form data-msg-required="Please fill in this field." data-msg-email="Enter an email address like name@domain.com." data-msg-sent="Demo: on the live site the message is delivered by the firm's existing form.">
       <h3 class="ak-h4">Or leave us a message</h3>
@@ -135,30 +153,26 @@
         <a class="ak-btn ak-btn--glass" href="tel:+420558997103"><span>+420 558 997 103</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-phone"/></svg></i></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============================================================ ROZCESTNÍK -->
-<section class="ak-routes ak-light" id="rozcestnik" aria-label="Quick links">
-  <div class="ak-wrap">
-    <div class="ak-routes__list">
-      <a class="ak-route ak-card ak-reveal" style="--i:0" href="#oblasti">
+    <!-- ROZCESTNÍK: skleněné panely přímo v úvodu, vidět hned po načtení -->
+    <nav class="ak-hero__routes" id="rozcestnik" aria-label="Quick links">
+      <a class="ak-route ak-route--glass ak-glass" style="--i:0" href="#oblasti">
         <h2 class="ak-h3 ak-route__title">Business in Czechia and Poland</h2>
         <p>Legal support without cross-border barriers.</p>
         <span class="ak-route__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="ak-route ak-card ak-reveal" style="--i:1" href="#oblasti" data-todo="Podstránka zatím jen v češtině">
+      <a class="ak-route ak-route--glass ak-glass" style="--i:1" href="#oblasti" data-todo="Podstránka zatím jen v češtině">
         <h2 class="ak-h3 ak-route__title">For companies and entrepreneurs</h2>
         <p>Legal services for stable operation and growth.</p>
         <span class="ak-route__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="ak-route ak-card ak-reveal" style="--i:2" href="#oblasti" data-todo="Podstránka zatím jen v češtině">
+      <a class="ak-route ak-route--glass ak-glass" style="--i:2" href="#oblasti" data-todo="Podstránka zatím jen v češtině">
         <h2 class="ak-h3 ak-route__title">For individuals</h2>
         <p>Legal certainty in key moments of life.</p>
         <span class="ak-route__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico"><use href="#i-arrow"/></svg></span>
       </a>
-    </div>
+    </nav>
   </div>
+  <a class="ak-hero__down" href="#proc" aria-label="Scroll to the next section"><svg class="ak-ico"><use href="#i-chevron"/></svg></a>
 </section>
 
 <!-- ============================================================ PROČ AKKSP -->
@@ -166,10 +180,10 @@
   <div class="ak-wrap ak-grid ak-why__grid">
     <div class="ak-why__head">
       <h2 id="proc-title" class="ak-h2 ak-mask">Why AKKSP?</h2>
-      <a class="ak-link" href="#proc" data-todo="Podstránka zatím jen v češtině">More about us <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a>
+      <a class="ak-btn ak-btn--secondary" href="#proc" data-todo="Podstránka zatím jen v češtině"><span>More about us</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
     </div>
     <div class="ak-why__tiles">
-      <div class="ak-tile ak-reveal" style="--i:0"><span class="ak-why__num">30+</span><p>years of experience in legal advice</p></div>
+      <div class="ak-tile ak-reveal" style="--i:0"><span class="ak-why__num">35+</span><p>years of experience in legal advice</p></div>
       <div class="ak-tile ak-reveal" style="--i:1"><span class="ak-why__num">15+</span><p>experts in our team</p></div>
       <div class="ak-tile ak-tile--accent ak-reveal" style="--i:2"><span class="ak-why__word">Czechia <span class="ak-amp">&amp;</span> Poland</span><p>one firm, wide reach</p></div>
       <div class="ak-tile ak-reveal" style="--i:3"><span class="ak-why__word">Practical solutions</span><p>clear, efficient and focused on results</p></div>
@@ -178,50 +192,59 @@
 </section>
 
 <!-- ============================================================ OBLASTI PRÁVNÍ POMOCI (podle aktrinec.cz/pravni-sluzby-trinec) -->
-<section class="ak-areas ak-dark ak-section" id="oblasti" aria-labelledby="oblasti-title">
+<section class="ak-areas ak-areas--logo ak-dark ak-section" id="oblasti" aria-labelledby="oblasti-title">
   <div class="ak-wrap">
-    <div class="ak-head ak-grid">
-      <div class="ak-head__title">
-        <h2 id="oblasti-title" class="ak-h2 ak-mask">How can we help?</h2>
-        <p class="ak-lead">Legal services for companies, entrepreneurs and individuals in Czechia and Poland.</p>
-      </div>
+    <div class="ak-areas__layout">
+    <div class="ak-areas__intro">
+      <div class="ak-areas__title"><h2 id="oblasti-title" class="ak-h2 ak-mask">How can we help?</h2></div>
+      <p class="ak-lead">Legal services for companies, entrepreneurs and individuals in Czechia and Poland.</p>
     </div>
-
     <div class="ak-areas__cols">
       <div class="ak-areas__col">
-        <div class="ak-area ak-glass ak-reveal" style="--i:0"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a1"><span class="ak-area__title">Company</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a1"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>incorporation / liquidation</li><li>corporate bodies and organisation</li><li>articles of association / memoranda</li><li>executive service agreements</li><li>directors' liability</li><li>transfer of a business, transfer of shares</li><li>compliance</li><li>related-party report, ESG, CBAM, CS3D</li></ul></div></div></div></div>
-        <div class="ak-area ak-glass ak-reveal" style="--i:3"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a4"><span class="ak-area__title">Family</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a4"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>divorce</li><li>marital property</li><li>settlement and management of assets</li><li>upbringing and care of children</li><li>maintenance</li><li>determination of paternity</li></ul></div></div></div></div>
-        <div class="ak-area ak-glass ak-reveal" style="--i:6"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a7"><span class="ak-area__title">Disputes</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a7"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>disputes, lawsuits and court proceedings</li><li>traffic and other offences</li><li>driving under the influence</li><li>administrative proceedings</li><li>criminal defence</li><li>driving bans</li><li>damages</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:0"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a1"><span class="ak-area__title">Company</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a1"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>incorporation / liquidation</li><li>corporate bodies and organisation</li><li>articles of association / memoranda</li><li>executive service agreements</li><li>directors' liability</li><li>transfer of a business, transfer of shares</li><li>compliance</li><li>related-party report, ESG, CBAM, CS3D</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:3"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a4"><span class="ak-area__title">Family</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a4"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>divorce</li><li>marital property</li><li>settlement and management of assets</li><li>upbringing and care of children</li><li>maintenance</li><li>determination of paternity</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:6"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a7"><span class="ak-area__title">Disputes</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a7"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>disputes, lawsuits and court proceedings</li><li>traffic and other offences</li><li>driving under the influence</li><li>administrative proceedings</li><li>criminal defence</li><li>driving bans</li><li>damages</li></ul></div></div></div></div>
       </div>
       <div class="ak-areas__col">
-        <div class="ak-area ak-glass ak-reveal" style="--i:1"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a2"><span class="ak-area__title">Business</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a2"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>commercial contracts</li><li>mergers and acquisitions</li><li>due diligence</li><li>related parties</li><li>competition and unfair competition</li><li>financing</li></ul></div></div></div></div>
-        <div class="ak-area ak-glass ak-reveal" style="--i:4"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a5"><span class="ak-area__title">Property</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a5"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>real estate / movable assets</li><li>gifts, sale, purchase, exchange</li><li>co-ownership</li><li>encumbrances, easements</li><li>lease, sublease, agricultural lease</li><li>land registry proceedings</li><li>construction and building permits</li><li>receivables, debts, security</li></ul></div></div></div></div>
-        <div class="ak-area ak-glass ak-reveal" style="--i:7"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a8"><span class="ak-area__title"><span aria-hidden="true">© ® ™</span><span class="ak-sr">Intellectual property</span></span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a8"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>trademarks</li><li>patents</li><li>utility models</li><li>copyright</li><li>licences</li><li>cybersecurity (NIS 2)</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:1"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a2"><span class="ak-area__title">Business</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a2"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>commercial contracts</li><li>mergers and acquisitions</li><li>due diligence</li><li>related parties</li><li>competition and unfair competition</li><li>financing</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:4"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a5"><span class="ak-area__title">Property</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a5"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>real estate / movable assets</li><li>gifts, sale, purchase, exchange</li><li>co-ownership</li><li>encumbrances, easements</li><li>lease, sublease, agricultural lease</li><li>land registry proceedings</li><li>construction and building permits</li><li>receivables, debts, security</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:7"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a8"><span class="ak-area__title"><span aria-hidden="true">© ® ™</span><span class="ak-sr">Intellectual property</span></span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a8"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>trademarks</li><li>patents</li><li>utility models</li><li>copyright</li><li>licences</li><li>cybersecurity (NIS 2)</li></ul></div></div></div></div>
       </div>
       <div class="ak-areas__col">
-        <div class="ak-area ak-glass ak-reveal" style="--i:2"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a3"><span class="ak-area__title">Poland</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a3"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>company</li><li>business</li><li>family</li><li>property</li><li>employment</li><li>disputes</li><li>intellectual property</li></ul></div></div></div></div>
-        <div class="ak-area ak-glass ak-reveal" style="--i:5"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a6"><span class="ak-area__title">Employment</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a6"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>termination of employment</li><li>alcohol in the workplace</li><li>trade unions and collective agreements</li><li>workplace injuries</li><li>occupational diseases</li><li>compensation</li></ul></div></div></div></div>
-        <div class="ak-area ak-glass ak-reveal" style="--i:8"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a9"><span class="ak-area__title">Private life</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a9"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>personality rights</li><li>personal data (GDPR)</li><li>consumer rights</li><li>inheritance</li><li>guardianship</li><li>neighbour relations</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:2"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a3"><span class="ak-area__title">Poland</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a3"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>company</li><li>business</li><li>family</li><li>property</li><li>employment</li><li>disputes</li><li>intellectual property</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:5"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a6"><span class="ak-area__title">Employment</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a6"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>termination of employment</li><li>alcohol in the workplace</li><li>trade unions and collective agreements</li><li>workplace injuries</li><li>occupational diseases</li><li>compensation</li></ul></div></div></div></div>
+        <div class="ak-area ak-reveal" style="--i:8"><button type="button" class="ak-area__btn" aria-expanded="false" aria-controls="a9"><span class="ak-area__title">Private life</span><span class="ak-px" aria-hidden="true"><span class="ak-px__ico"></span></span></button><div class="ak-acc__panel" id="a9"><div><div class="ak-area__body"><ul class="ak-list-sq"><li>personality rights</li><li>personal data (GDPR)</li><li>consumer rights</li><li>inheritance</li><li>guardianship</li><li>neighbour relations</li></ul></div></div></div></div>
       </div>
+    </div>
+    <aside class="ak-areas__aside ak-reveal" aria-label="Need advice">
+      <h3 class="ak-h3">Not sure where your case belongs?</h3>
+      <p>Describe your situation. We will get back to you and recommend the next steps.</p>
+      <a class="ak-btn ak-btn--primary" href="#kontakt" aria-controls="kontakt" data-contact-open><span>Get in touch</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
+      <a class="ak-areas__phone" href="tel:+420558997103"><svg class="ak-ico ak-ico--sm" aria-hidden="true"><use href="#i-phone"/></svg>+420 558 997 103</a>
+    </aside>
     </div>
   </div>
 </section>
 
 <!-- ============================================================ TÝM -->
-<section class="ak-team ak-paper ak-section" id="tym" aria-labelledby="tym-title">
+<section class="ak-team ak-team--row ak-paper ak-section" id="tym" aria-labelledby="tym-title">
   <div class="ak-wrap ak-grid ak-team__grid">
     <div class="ak-team__head">
       <div>
         <h2 id="tym-title" class="ak-h2 ak-mask">Meet our team</h2>
         <p class="ak-lead" style="margin-top:16px">Experienced attorneys who understand business and life situations in Czechia and Poland.</p>
       </div>
-      <a class="ak-btn ak-btn--secondary" href="https://aktrinec.cz/nas-tym/"><span>Our experts</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a>
     </div>
-    <div class="ak-team__people">
-      <a class="ak-person ak-reveal" style="--i:0" href="https://aktrinec.cz/nas-tym/mgr-david-troszok/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6200389CHO-scaled-e1692876753442.jpg" alt="Mgr. David Troszok" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. David Troszok</span><span class="ak-mono">Attorney at law</span></a>
-      <a class="ak-person ak-reveal" style="--i:1" href="https://aktrinec.cz/nas-tym/mgr-dorota-filipczyk/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6290544CHO-scaled-e1692876639242.jpg" alt="Mgr. Dorota Filipczyk" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Dorota Filipczyk</span><span class="ak-mono">Attorney at law</span></a>
-      <a class="ak-person ak-reveal" style="--i:2" href="https://aktrinec.cz/nas-tym/mgr-ondrej-kadlubiec/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-182-1.jpg" alt="Mgr. Ondřej Kadlubiec" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Ondřej Kadlubiec</span><span class="ak-mono">Attorney at law</span></a>
-      <a class="ak-person ak-reveal" style="--i:3" href="https://aktrinec.cz/nas-tym/mgr-michaela-kadlubcova-skutova/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-Kadlubcova.jpg" alt="Mgr. Michaela Kadlubcová Škutová" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Michaela Kadlubcová Škutová</span><span class="ak-mono">Attorney at law</span></a>
+    <div class="ak-team__people ak-team__people--5">
+      <a class="ak-person ak-reveal" style="--i:0" href="../tym/david-troszok/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6200389CHO-scaled-e1692876753442.jpg" alt="Mgr. David Troszok" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. David Troszok</span><span class="ak-mono">Attorney at law</span></a>
+      <a class="ak-person ak-reveal" style="--i:1" href="../tym/dorota-filipczyk/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-P6290544CHO-scaled-e1692876639242.jpg" alt="Mgr. Dorota Filipczyk" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Dorota Filipczyk</span><span class="ak-mono">Attorney at law</span></a>
+      <a class="ak-person ak-reveal" style="--i:2" href="../tym/ondrej-kadlubiec/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-182-1.jpg" alt="Mgr. Ondřej Kadlubiec" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Ondřej Kadlubiec</span><span class="ak-mono">Attorney at law</span></a>
+      <a class="ak-person ak-reveal" style="--i:3" href="../tym/michaela-kadlubcova-skutova/"><span class="ak-person__img"><img src="../../assets/aktrinec/2024-12-Kadlubcova.jpg" alt="Mgr. Michaela Kadlubcová Škutová" loading="lazy" width="600" height="750"></span><span class="ak-person__name">Mgr. Michaela Kadlubcová Škutová</span><span class="ak-mono">Attorney at law</span></a>
+      <!-- 5th card: whole team -->
+      <a class="ak-person ak-person--all ak-reveal" style="--i:4" href="../tym/">
+        <span class="ak-person__img ak-team-all"><span class="ak-team-all__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ak-team-all__num">15+</span><span class="ak-team-all__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico"><use href="#i-arrow"/></svg></span></span>
+        <span class="ak-person__name">Whole team</span><span class="ak-mono">Attorneys and trainee attorneys</span>
+      </a>
     </div>
   </div>
 </section>
@@ -245,14 +268,14 @@
       <figure class="ak-ref ak-card ak-reveal" style="--i:1">
         <svg class="ak-ref__q" aria-hidden="true"><use href="#i-quote"/></svg>
         <blockquote lang="cs"><p>Chtěla bych tímto velmi poděkovat paní advokátce Mgr. Dorotě Filipczyk za poskytnuté služby při likvidaci obchodní společnosti v Polsku.</p></blockquote>
-        <figcaption class="ak-ref__who"><span class="ak-ref__badge ak-ref__badge--mono" aria-hidden="true">DŠ</span><span><b>Dagmar Šefčíková</b><span class="ak-mono">Liquidation of a company in Poland</span></span></figcaption>
+        <figcaption class="ak-ref__who"><span class="ak-ref__badge ak-ref__badge--person" aria-hidden="true"><svg><use href="#i-person"/></svg></span><span><b>Dagmar Šefčíková</b><span class="ak-mono">Liquidation of a company in Poland</span></span></figcaption>
       </figure>
     </div>
     <div class="ak-clients">
       <!-- „Další reference“ odkryje další položky přímo v této řadě (samostatná stránka referencí nebude) -->
       <span class="ak-mono">References</span>
       <ul id="ref-more" class="ak-more-host">
-        <li><img src="../../assets/aktrinec/2024-12-logo-tz.svg" alt="Třinecké železárny"></li>
+        <li><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-tz.svg" alt="Třinecké železárny"></li>
         <li><img src="../../assets/aktrinec/2024-12-logotype.png" alt="ENEZA"></li>
         <li><img src="../../assets/aktrinec/2024-12-trisia_logo.svg" alt="TRISIA"></li>
         <li><img src="../../assets/aktrinec/2024-12-iteuro_logo-1.svg" alt="ITEURO"></li>
@@ -260,8 +283,8 @@
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-sas_old_new_logo-e1733565767591.png" alt="Strojírny a stavby Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/slevarny-trinec.png" alt="Slévárny Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/energetika-trinec.png" alt="ENERGETIKA TŘINEC" loading="lazy"></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-6.svg" alt="TŘINECKÁ PROJEKCE" loading="lazy"></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-kovona.svg" alt="KOVONA SYSTEM" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-6.svg" alt="TŘINECKÁ PROJEKCE" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-kovona.svg" alt="KOVONA SYSTEM" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-jap-logo.svg" alt="JAP INDUSTRIES" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-image_logo.png" alt="SGM Třinec" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-Logo-Trinecke-gastrosluzby_small.png" alt="Třinecké gastroslužby" loading="lazy"></li>
@@ -272,9 +295,9 @@
         <li class="ak-more-item"><img src="../../assets/aktrinec/clean/jelmark.png" alt="JELMARK" loading="lazy"></li>
         <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-5.svg" alt="Statutární město Třinec" loading="lazy"></li>
         <li class="ak-more-item ak-clients__crest"><img src="../../assets/aktrinec/clean/klimaprodukt.png" alt="" loading="lazy"><span class="ak-clients__name">Klimaprodukt</span></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-trineckyinzenyring_logo.svg" alt="Třinecký inženýring" class="is-tall" loading="lazy"></li>
+        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-trineckyinzenyring_logo.svg" alt="Třinecký inženýring" class="is-tall is-mono" loading="lazy"></li>
         <li class="ak-more-item ak-clients__crest"><img src="../../assets/aktrinec/clean/obec-vendryne.png" alt="" loading="lazy"><span class="ak-clients__name">Obec Vendryně</span></li>
-        <li class="ak-more-item"><img src="../../assets/aktrinec/2024-12-logo-4.png" alt="STEELTEC CZ" loading="lazy"></li>
+        <li class="ak-more-item"><img class="is-mono" src="../../assets/aktrinec/2024-12-logo-4.png" alt="STEELTEC CZ" loading="lazy"></li>
       </ul>
     </div>
   </div>
@@ -299,15 +322,15 @@
   <div class="ak-wrap">
     <div class="ak-head ak-grid">
       <div class="ak-head__title"><h2 id="news-title" class="ak-h2 ak-mask">Latest from the legal world</h2></div>
-      <div class="ak-head__action"><a class="ak-link" href="https://aktrinec.cz/blog/">All articles <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a></div>
+      <div class="ak-head__action"><a class="ak-btn ak-btn--secondary" href="#aktuality" data-todo="Podstránka zatím jen v češtině"><span>All articles</span><i class="ak-arrow-box"><svg class="ak-ico"><use href="#i-arrow"/></svg></i></a></div>
     </div>
     <div class="ak-news__list">
       <article class="ak-post ak-reveal" style="--i:0">
-        <a class="ak-post__img" href="https://aktrinec.cz/blog/" tabindex="-1" aria-hidden="true"><img src="../../assets/aktrinec/2024-11-bryle.jpg" alt="" loading="lazy" width="800" height="533"></a>
+        <a class="ak-post__img" href="https://aktrinec.cz/vyber-nastupce-ve-firme/" tabindex="-1" aria-hidden="true"><img src="../../assets/aktrinec/2024-11-bryle.jpg" alt="" loading="lazy" width="800" height="533"></a>
         <span class="ak-mono">Succession</span>
-        <h3 class="ak-h3"><a href="https://aktrinec.cz/blog/">Naming a successor is not enough: separating ownership of a company from its management</a></h3>
+        <h3 class="ak-h3"><a href="https://aktrinec.cz/vyber-nastupce-ve-firme/">Naming a successor is not enough: separating ownership of a company from its management</a></h3>
         <p class="ak-small">A good future owner need not be the best CEO, and a capable manager need not be a family member.</p>
-        <a class="ak-link" href="https://aktrinec.cz/blog/" aria-hidden="true" tabindex="-1">Read article <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a>
+        <a class="ak-link" href="https://aktrinec.cz/vyber-nastupce-ve-firme/" aria-hidden="true" tabindex="-1">Read article <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="ak-post ak-reveal" style="--i:1">
         <a class="ak-post__img" href="https://aktrinec.cz/planovani-nastupnictvi-ve-firme/" tabindex="-1" aria-hidden="true"><img src="../../assets/aktrinec/2024-11-stolek.jpg" alt="" loading="lazy" width="800" height="533"></a>
@@ -409,6 +432,6 @@
   <p class="ak-cookie__links"><a href="https://aktrinec.cz/wp-content/uploads/2026/04/Informace_o_pouzivani_cookies_WEB_FINAL.pdf">Cookie policy</a><a href="https://aktrinec.cz/wp-content/uploads/2025/03/Informace_o_zpracovani_osobnich_udaju_WEB.pdf">Personal data protection</a></p>
 </section>
 
-<script src="../js/site.js?v=8" defer></script>
+<script src="../js/site.js?v=14" defer></script>
 </body>
 </html>

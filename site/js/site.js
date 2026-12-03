@@ -46,6 +46,140 @@
     initSearch();
     initDrawer();
     initCookie();
+    initNavScroll();
+    initReading();
+    initBlog();
+  }
+
+  /* --- Mobilní menu jako posuvný pruh: je vidět, že pokračuje --------------
+     Šipka vpravo (a vlevo, když už je posunuto), slábnoucí okraje a jednorázové
+     „pošťouchnutí“ po načtení, které naznačí, že pruh jde posouvat. */
+  function initNavScroll() {
+    const main = document.querySelector(".ak-nav__main");
+    const sc = main && main.querySelector(".ak-nav__scroll");
+    if (!sc) return;
+    const prev = main.querySelector("[data-nav-prev]");
+    const next = main.querySelector("[data-nav-next]");
+    const update = () => {
+      const max = sc.scrollWidth - sc.clientWidth;
+      const scrollable = max > 4;
+      main.classList.toggle("is-scrollable", scrollable);
+      main.classList.toggle("can-prev", scrollable && sc.scrollLeft > 4);
+      main.classList.toggle("can-next", scrollable && sc.scrollLeft < max - 4);
+    };
+    const step = (dir) => sc.scrollBy({ left: dir * sc.clientWidth * 0.6, behavior: reduce ? "auto" : "smooth" });
+    if (prev) prev.addEventListener("click", () => step(-1));
+    if (next) next.addEventListener("click", () => step(1));
+    sc.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    // aktuální položka menu se posune do zorného pole
+    const cur = sc.querySelector("[aria-current]");
+    if (cur && main.classList.contains("is-scrollable")) sc.scrollLeft = Math.max(0, cur.offsetLeft - 24);
+    update();
+    // jednorázový náznak posunu (jen jednou za návštěvu)
+    let seen = false;
+    try { seen = sessionStorage.getItem("akksp-nav-hint") === "1"; } catch (err) { /* soukromý režim */ }
+    if (reduce || seen || !main.classList.contains("can-next") || sc.scrollLeft > 4) return;
+    setTimeout(() => {
+      sc.scrollTo({ left: 56, behavior: "smooth" });
+      setTimeout(() => sc.scrollTo({ left: 0, behavior: "smooth" }), 650);
+      try { sessionStorage.setItem("akksp-nav-hint", "1"); } catch (err) { /* soukromý režim */ }
+    }, 900);
+  }
+
+  /* --- Článek: ukazatel, kolik je přečteno -------------------------------- */
+  function initReading() {
+    const art = document.querySelector("[data-article]");
+    const bar = document.querySelector("[data-progress]");
+    if (!art || !bar) return;
+    const pct = document.querySelector("[data-progress-pct]");
+    const left = document.querySelector("[data-progress-left]");
+    const pill = document.querySelector("[data-progress-pill]");
+    const words = art.textContent.trim().split(/\s+/).length;
+    const total = Math.max(1, Math.round(words / 200));
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      const r = art.getBoundingClientRect();
+      const span = r.height - window.innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.3 - r.top) / Math.max(1, span)));
+      bar.style.transform = `scaleX(${p})`;
+      if (pct) pct.textContent = Math.round(p * 100) + " %";
+      if (left) {
+        const m = Math.ceil(total * (1 - p));
+        left.textContent = p >= 1 ? (left.dataset.done || "") : (left.dataset.tpl || "{n} min").replace("{n}", Math.max(1, m));
+      }
+      if (pill) { pill.style.setProperty("--p", p.toFixed(3)); pill.classList.toggle("is-on", p > 0.02); pill.classList.toggle("is-done", p >= 1); }
+    };
+    const on = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    run();
+  }
+
+  /* --- Blog: 9 článků na stránku, první 3 výrazněji ------------------------
+     Fotky patří k pozici (1., 2., 3. místo), ne ke článku: stránka tak drží
+     stejný klidný vzhled bez ohledu na to, jaké obrázky mají jednotlivé články.
+     Ve WordPressu to samé zajistí šablona archivu (posts_per_page = 9). */
+  function initBlog() {
+    const box = document.querySelector("[data-blog]");
+    const src = document.getElementById("blog-data");
+    if (!box || !src) return;
+    let posts = [];
+    try { posts = JSON.parse(src.textContent); } catch (err) { return; }
+    const per = parseInt(box.dataset.perPage, 10) || 9;
+    const pages = Math.max(1, Math.ceil(posts.length / per));
+    const feat = box.querySelector("[data-blog-feat]");
+    const list = box.querySelector("[data-blog-list]");
+    const nav = box.querySelector("[data-blog-pages]");
+    const imgs = [...feat.querySelectorAll("[data-slot]")].map((s) => s.innerHTML);
+    const t = box.dataset;
+    const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const meta = (p) => esc(p.cat || p.author || "");
+    const pageFromUrl = () => Math.min(pages, Math.max(1, parseInt(new URLSearchParams(location.search).get("strana"), 10) || 1));
+    const render = (n, scroll) => {
+      const slice = posts.slice((n - 1) * per, n * per);
+      feat.innerHTML = slice.slice(0, 3).map((p, i) => `
+        <article class="ak-bpost ak-bpost--feat">
+          <a class="ak-bpost__img" href="${esc(p.url)}" tabindex="-1" aria-hidden="true">${imgs[i] || ""}</a>
+          <div class="ak-bpost__body">
+            ${meta(p) ? `<span class="ak-mono">${meta(p)}</span>` : ""}
+            <h2 class="ak-h3"><a href="${esc(p.url)}">${esc(p.title)}</a></h2>
+            ${p.excerpt ? `<p class="ak-small">${esc(p.excerpt)}</p>` : ""}
+            <span class="ak-link" aria-hidden="true">${esc(t.read)} <svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></span>
+          </div>
+        </article>`).join("");
+      list.innerHTML = slice.slice(3).map((p) => `
+        <article class="ak-bpost">
+          ${meta(p) ? `<span class="ak-mono">${meta(p)}</span>` : ""}
+          <h2 class="ak-bpost__title"><a href="${esc(p.url)}">${esc(p.title)}</a></h2>
+          ${p.excerpt ? `<p class="ak-small">${esc(p.excerpt)}</p>` : ""}
+          <span class="ak-bpost__go ak-arrow-box" aria-hidden="true"><svg class="ak-ico ak-ico--sm"><use href="#i-arrow"/></svg></span>
+        </article>`).join("");
+      list.hidden = slice.length <= 3;
+      const btn = (k, label, cls, dis, aria) => dis
+        ? `<span class="ak-pages__btn ${cls} is-disabled" aria-hidden="true">${label}</span>`
+        : `<a class="ak-pages__btn ${cls}" href="?strana=${k}" data-page="${k}"${k === n && !cls ? ' aria-current="page"' : ""} aria-label="${esc(aria)}">${label}</a>`;
+      const arrow = (d) => `<svg class="ak-ico ak-ico--sm" style="${d < 0 ? "transform:scaleX(-1)" : ""}"><use href="#i-arrow"/></svg>`;
+      // rozložení jako mřížka výpisu: Předchozí | čísla stránek | Další
+      nav.innerHTML = pages < 2 ? "" : `<span class="ak-pages__side">${btn(n - 1, `${arrow(-1)}<span>${esc(t.prevShort)}</span>`, "ak-pages__btn--wide", n === 1, t.prev)}</span>`
+        + `<span class="ak-pages__nums">${Array.from({ length: pages }, (_, i) => btn(i + 1, String(i + 1), "", false, `${t.page} ${i + 1}`)).join("")}</span>`
+        + `<span class="ak-pages__side ak-pages__side--end">${btn(n + 1, `<span>${esc(t.nextShort)}</span>${arrow(1)}`, "ak-pages__btn--wide", n === pages, t.next)}</span>`
+        + `<span class="ak-pages__info">${esc(t.of).replace("{n}", n).replace("{m}", pages)}</span>`;
+      box.querySelectorAll(".ak-bpost").forEach((el, i) => { el.style.setProperty("--i", i); el.classList.add("ak-reveal"); requestAnimationFrame(() => el.classList.add("is-in")); });
+      if (scroll) box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    };
+    nav.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-page]");
+      if (!a) return;
+      e.preventDefault();
+      const n = parseInt(a.dataset.page, 10);
+      history.pushState(null, "", n === 1 ? location.pathname : `?strana=${n}`);
+      render(n, true);
+    });
+    window.addEventListener("popstate", () => render(pageFromUrl(), false));
+    render(pageFromUrl(), false);
   }
 
   /* --- Kontaktní panel: otevře každé „Kontakt" i odkaz na #kontakt ------- */
@@ -251,6 +385,27 @@
       });
     });
 
+    // Dlaždice 3 × 3 (desktop): seznam se musí vejít bez posuvníku, i v delších
+    // překladech. Písmo se po půl pixelu zmenší jen v dlaždici, kde je potřeba.
+    const tiles = [...root.querySelectorAll(".ak-areas--logo .ak-area")];
+    if (tiles.length) {
+      const fitAreas = () => tiles.forEach((tile) => {
+        const box = tile.querySelector(".ak-acc__panel > div");
+        const list = box && box.querySelector("ul");
+        if (!list) return;
+        tile.style.removeProperty("--ak-list-fs");
+        if (!window.matchMedia("(min-width: 861px)").matches) return; // mobil: akordeon
+        for (let fs = 13; list.offsetHeight > box.clientHeight && fs > 10; ) {
+          fs -= 0.5;
+          tile.style.setProperty("--ak-list-fs", fs + "px");
+        }
+      });
+      fitAreas();
+      let tm;
+      window.addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(fitAreas, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAreas);
+    }
+
     // „Další …" (např. Další reference): rozbalí panel přímo na stránce, „+ → ×"
     root.querySelectorAll("[data-more]:not([data-ak-ready])").forEach((btn) => {
       btn.dataset.akReady = "1";
@@ -280,20 +435,83 @@
       });
     });
 
+    initTabs(root);
+
     // Odkrytí — jen jednou; v editoru vše hned viditelné
-    const items = root.querySelectorAll(".ak-reveal:not(.is-in), .ak-mask:not(.is-in)");
+    const items = [...root.querySelectorAll(".ak-reveal:not(.is-in), .ak-mask:not(.is-in)")];
     if (reduce || inEditor() || !("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-in"));
       return;
     }
+    // Pozor: nadpis s maskou je oříznutý vlastním clip-path, takže by ho Chrome
+    // v IntersectionObserveru vyhodnotil jako neviditelný (plocha 0) a nikdy by se
+    // neodkryl. Proto se u masky sleduje její rodič. Pojistka: kontrola polohy při
+    // posunu (přes requestAnimationFrame) odkryje vše, co už je na obrazovce nebo nad ní.
+    const watch = new Map();
+    items.forEach((el) => {
+      const t = el.classList.contains("ak-mask") && el.parentElement ? el.parentElement : el;
+      if (!watch.has(t)) watch.set(t, []);
+      watch.get(t).push(el);
+    });
+    const show = (t) => { (watch.get(t) || []).forEach((el) => el.classList.add("is-in")); watch.delete(t); };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        en.target.classList.add("is-in");
+        show(en.target);
         io.unobserve(en.target);
       });
     }, { rootMargin: "0px 0px -10% 0px" });
-    items.forEach((el) => io.observe(el));
+    watch.forEach((_, t) => io.observe(t));
+    let ticking = false;
+    const sweep = () => {
+      ticking = false;
+      const limit = window.innerHeight * 0.95;
+      watch.forEach((_, t) => { if (t.getBoundingClientRect().top < limit) { show(t); io.unobserve(t); } });
+      if (!watch.size) window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("load", onScroll);
+    setTimeout(onScroll, 400);
+  }
+
+  /* --- Záložky / drobné prvky uvnitř obsahu ------------------------------ */
+  function initTabs(root) {
+    // Rychlá navigace po skupinách týmu: podtrhne skupinu, která je právě na řadě
+    root.querySelectorAll("[data-team-nav]:not([data-ak-ready])").forEach((nav) => {
+      nav.dataset.akReady = "1";
+      const links = [...nav.querySelectorAll("a[href^='#']")];
+      const groups = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+      if (!groups.length) return;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const line = nav.getBoundingClientRect().bottom + 40;
+        let cur = -1;
+        groups.forEach((g, i) => { if (g.getBoundingClientRect().top <= line) cur = i; });
+        links.forEach((a, i) => {
+          const on = i === cur;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+        const act = links[cur];
+        const box = act && act.parentElement;
+        if (box && box.scrollWidth > box.clientWidth) {
+          const l = act.offsetLeft - box.offsetLeft, r = l + act.offsetWidth;
+          if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l - 16, behavior: reduce ? "auto" : "smooth" });
+        }
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    });
+
+    // Pruhy specializací (profil): naplní se, až jsou vidět
+    root.querySelectorAll("[data-skills]:not([data-ak-ready])").forEach((box) => {
+      box.dataset.akReady = "1";
+      if (reduce || !("IntersectionObserver" in window)) { box.classList.add("is-in"); return; }
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { box.classList.add("is-in"); io.disconnect(); } });
+      io.observe(box);
+    });
   }
 
   const start = () => { initGlobal(); initScope(document); };

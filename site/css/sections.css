@@ -371,3 +371,209 @@
 }
 
 
+
+/* ==========================================================================
+   Třetí vlna připomínek (12/2026)
+   ========================================================================== */
+
+/* --- Hero na celou výšku: rozcestník jako sklo přímo v úvodu + šipka dolů -- */
+.ak-hero { min-height: clamp(600px, calc(100svh - var(--ak-nav-h)), 980px); justify-content: flex-start; }
+.ak-hero__content { flex: 1; display: flex; flex-direction: column; gap: var(--ak-s-7); padding-top: var(--ak-s-7); padding-bottom: 104px; }
+.ak-hero__text { margin-block: auto; }
+.ak-hero__routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ak-gutter); }
+.ak-route--glass { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-rows: auto auto; column-gap: var(--ak-s-4); row-gap: 6px; align-items: center;
+  min-height: 0; padding: var(--ak-s-5); color: var(--ak-paper);
+  transition: background-color var(--ak-t) var(--ak-ease), border-color var(--ak-t) var(--ak-ease), transform var(--ak-t) var(--ak-ease); }
+.ak-route--glass .ak-route__title { grid-column: 1; font-size: 24px; line-height: 1.2; color: var(--ak-paper); }
+.ak-route--glass p { grid-column: 1; font-size: 14px; line-height: 1.45; color: var(--ak-paper-72); }
+.ak-route--glass .ak-route__go { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-self: center; }
+.ak-route--glass:hover, .ak-route--glass:focus-visible { background: rgb(250 248 244 / .14); border-color: var(--ak-gold-40); transform: translateY(-3px); }
+.ak-route--glass:active { transform: translateY(-1px); }
+/* panely připlují hned po načtení (ne až při posunu) */
+@keyframes ak-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.js .ak-route--glass { animation: ak-rise 800ms var(--ak-ease) backwards; animation-delay: calc(350ms + var(--i, 0) * 90ms); }
+
+.ak-hero__down { position: absolute; left: 50%; bottom: 28px; z-index: 1; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center;
+  border-radius: var(--ak-r-1); color: var(--ak-gold); background: rgb(0 22 40 / .28); box-shadow: inset 0 0 0 1px var(--ak-gold-40);
+  -webkit-backdrop-filter: var(--ak-glass-blur); backdrop-filter: var(--ak-glass-blur);
+  transition: background-color var(--ak-t-inv) var(--ak-ease), color var(--ak-t-inv) var(--ak-ease), box-shadow var(--ak-t-inv) var(--ak-ease); }
+.ak-hero__down:hover, .ak-hero__down:focus-visible { background: var(--ak-gold-soft); color: var(--ak-navy); box-shadow: inset 0 0 0 1px var(--ak-gold); }
+@keyframes ak-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+.ak-hero__down .ak-ico { animation: ak-bob 2.2s var(--ak-ease) infinite; }
+
+/* --- Hlavička sekce: úvodní věta na úrovni nadpisu (vpravo) ---------------- */
+.ak-head__title:has(+ .ak-head__aside) { grid-column: 1 / 8; }
+.ak-head__aside { grid-column: 8 / 13; justify-self: end; max-width: 440px; padding-bottom: 6px; }
+
+/* --- Oblasti ve tvaru loga: 3 × 3 čtverce -----------------------------------
+   Kompaktní mřížka (dlaždice kolem 240 px, úzké spáry jako v logu), čistá: jen název
+   se zlatou linkou, žádná čísla ani náhled obsahu. Po rozkliknutí se dlaždice
+   nezvětší: název vyjede nahoru do řádku s křížkem a pod ním se postupně vysunou
+   pododdíly. Na mobilu zůstává klasický akordeon. */
+/* Kontrast: světlé dlaždice na tmavém pozadí sekce (navy text, ovládání jako na světlé ploše) */
+.ak-areas--logo .ak-area {
+  --fg: var(--ak-ink); --fg-2: var(--ak-ink-64); --line-strong: var(--ak-ink-44); --ctrl: var(--ak-ink);
+  --inv-bg: var(--ak-navy); --inv-fg: var(--ak-gold-soft); --inv-edge: var(--ak-navy);
+  background: var(--ak-paper); color: var(--ak-ink-body); box-shadow: 0 18px 44px rgb(0 10 20 / .3);
+  transition: background-color var(--ak-t) var(--ak-ease), box-shadow var(--ak-t) var(--ak-ease); }
+.ak-areas--logo .ak-area:hover { background: #fff; }
+.ak-areas--logo .ak-area.is-open { background: #fff; box-shadow: inset 0 0 0 1px var(--ak-gold-line), 0 18px 44px rgb(0 10 20 / .3); }
+.ak-areas--logo .ak-area__title { color: var(--ak-ink); }
+.ak-areas--logo .ak-list-sq li { color: rgb(10 14 69 / .78); }
+.ak-areas--logo .ak-list-sq li::before { background: var(--ak-amber); }
+/* mobil (jeden sloupec): dlaždice v pořadí čtení po řádcích, ne po sloupcích */
+@media (max-width: 860px) {
+  .ak-areas--logo .ak-areas__col { display: contents; }
+  .ak-areas--logo .ak-area { order: var(--i); }
+}
+@media (min-width: 861px) {
+  .ak-areas--logo .ak-areas__cols, .ak-areas--logo .ak-areas__col { gap: 12px; }
+  .ak-areas--logo .ak-area { position: relative; aspect-ratio: 1; overflow: hidden; container-type: size; }
+  .ak-areas--logo .ak-area__btn { position: absolute; inset: 0; z-index: 1; display: block; padding: 0; text-align: center; }
+  .ak-areas--logo .ak-area__btn .ak-px { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; }
+  .ak-areas--logo .ak-area__title { position: absolute; left: var(--ak-s-5); right: var(--ak-s-5); top: 50%; transform: translateY(-50%);
+    font-family: var(--ak-serif); font-size: clamp(24px, 1rem + .7vw, 30px); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance;
+    transform-origin: 50% 0; transition: transform 600ms var(--ak-ease); }
+  /* zlatá linka pod názvem: v klidu krátká, při najetí se protáhne */
+  .ak-areas--logo .ak-area__title::after { content: ""; display: block; width: 40px; height: 1px; margin: 14px auto 0; background: var(--ak-amber);
+    transform: scaleX(.4); transition: transform 500ms var(--ak-ease), opacity 250ms var(--ak-ease); }
+  .ak-areas--logo .ak-area__btn:hover .ak-area__title::after, .ak-areas--logo .ak-area__btn:focus-visible .ak-area__title::after { transform: scaleX(1); }
+  /* otevřeno: název nahoře v řádku s křížkem, menší; linka zmizí */
+  .ak-areas--logo .ak-area.is-open .ak-area__title { transform: translateY(calc(-50cqh + 17px)) scale(.62); }
+  .ak-areas--logo .ak-area.is-open .ak-area__title::after { opacity: 0; }
+  .ak-areas--logo .ak-acc__panel { position: absolute; inset: 54px 14px 14px; display: block; transition: none; pointer-events: none; }
+  .ak-areas--logo .ak-area.is-open .ak-acc__panel { z-index: 2; pointer-events: auto; }
+  .ak-areas--logo .ak-acc__panel > div { height: 100%; overflow: hidden; }
+  .ak-areas--logo .ak-acc__panel > div > * { opacity: 1; }
+  .ak-areas--logo .ak-area__body { padding: 0; }
+  .ak-areas--logo .ak-area__body .ak-list-sq { display: grid; gap: 2px; justify-items: center; text-align: center; }
+  .ak-areas--logo .ak-area__body .ak-list-sq li { padding: 0; font-size: var(--ak-list-fs, 13px); line-height: 1.35; color: rgb(10 14 69 / .78); text-wrap: balance;
+    opacity: 0; transform: translateY(10px); transition: opacity 300ms var(--ak-ease), transform 500ms var(--ak-ease); }
+  .ak-areas--logo .ak-area__body .ak-list-sq li::before { display: none; }
+  .ak-areas--logo .ak-area.is-open .ak-list-sq li { opacity: 1; transform: none; transition-delay: calc(180ms + var(--n, 0) * 45ms); }
+  .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(2) { --n: 1; } .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(3) { --n: 2; }
+  .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(4) { --n: 3; } .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(5) { --n: 4; }
+  .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(6) { --n: 5; } .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(7) { --n: 6; }
+  .ak-areas--logo .ak-area.is-open .ak-list-sq li:nth-child(8) { --n: 7; }
+  /* bez posuvníku: delší seznamy (PL/EN) zmenší písmo samy, viz fitAreas() v site.js */
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+  .ak-areas--logo .ak-area__title, .ak-areas--logo .ak-area__body .ak-list-sq li { transition: opacity 200ms linear; transform: none !important; }
+  .ak-areas--logo .ak-area.is-open .ak-area__title { top: 17px; transform: scale(.62) !important; }
+}
+
+/* --- Tým: lidé v jedné řadě, 4 osoby + 5. karta „Celý tým“ ---------------- */
+.ak-team--row .ak-team__head { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
+.ak-team--row .ak-team__head .ak-lead { max-width: 620px; }
+.ak-team--row .ak-team__people { grid-column: 1 / -1; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); }
+.ak-team--row .ak-person__name { font-size: 19px; }
+.ak-team-all { position: relative; aspect-ratio: 4 / 5; background: var(--ak-navy) !important; isolation: isolate; }
+.ak-team-all::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 100% 0%, rgb(18 50 73 / .95), transparent 70%), radial-gradient(60% 50% at 0% 100%, rgb(226 148 33 / .14), transparent 70%); }
+.ak-team-all__grid { position: absolute; left: 50%; top: 42%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12.5%; }
+.ak-team-all__grid i { background: var(--ak-paper-16); transition: background-color 450ms var(--ak-ease), transform 450ms var(--ak-ease); }
+.ak-team-all__grid i:nth-child(9) { background: var(--ak-gold); }
+.ak-person--all:hover .ak-team-all__grid i, .ak-person--all:focus-visible .ak-team-all__grid i { background: var(--ak-gold-soft); transform: scale(.86); }
+.ak-team-all__grid i:nth-child(1) { transition-delay: 0ms; } .ak-team-all__grid i:nth-child(2) { transition-delay: 40ms; } .ak-team-all__grid i:nth-child(3) { transition-delay: 80ms; }
+.ak-team-all__grid i:nth-child(4) { transition-delay: 40ms; } .ak-team-all__grid i:nth-child(5) { transition-delay: 80ms; } .ak-team-all__grid i:nth-child(6) { transition-delay: 120ms; }
+.ak-team-all__grid i:nth-child(7) { transition-delay: 80ms; } .ak-team-all__grid i:nth-child(8) { transition-delay: 120ms; } .ak-team-all__grid i:nth-child(9) { transition-delay: 160ms; }
+.ak-team-all__num { position: absolute; left: var(--ak-s-5); bottom: var(--ak-s-5); font-family: var(--ak-serif); font-size: clamp(32px, 2.6vw, 44px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--ak-gold-soft); }
+.ak-team-all__go { position: absolute; right: var(--ak-s-4); bottom: var(--ak-s-4); width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--ak-r-1); background: var(--ak-gold-soft); color: var(--ak-navy);
+  transition: background-color var(--ak-t-inv) var(--ak-ease), color var(--ak-t-inv) var(--ak-ease), box-shadow var(--ak-t-inv) var(--ak-ease); }
+.ak-person--all:hover .ak-team-all__go, .ak-person--all:focus-visible .ak-team-all__go { background: var(--ak-navy); color: var(--ak-gold); box-shadow: inset 0 0 0 1px var(--ak-gold); }
+.ak-person--all .ak-person__name { transition: color var(--ak-t-fast) var(--ak-ease); }
+
+/* --- Reference: silueta místo iniciál ------------------------------------- */
+.ak-ref__badge--person { width: 44px; padding: 0; overflow: hidden; align-items: end; background: var(--ak-gold-soft); color: var(--ak-navy); }
+.ak-ref__badge--person svg { width: 34px; height: 34px; fill: currentColor; stroke: none; }
+.ak-dark .ak-ref__badge--person { background: var(--ak-paper-16); color: var(--ak-gold); }
+
+/* --- Loga klientů: plně černá (ne šedá = „neaktuální“), při najetí barevná a zlatá linka -- */
+.ak-clients li { position: relative; }
+.ak-clients li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 2px; background: var(--ak-gold); transform: scaleX(0); transform-origin: left; transition: transform var(--ak-t) var(--ak-ease); }
+.ak-clients li:hover::after { transform: scaleX(1); }
+.ak-clients img { filter: brightness(0); opacity: 1; transition: filter var(--ak-t) var(--ak-ease), transform var(--ak-t) var(--ak-ease); }
+.ak-clients li:hover img, .ak-clients img:hover { filter: none; opacity: 1; transform: translateY(-2px); }
+.ak-clients__name { color: var(--ak-ink); opacity: 1; transition: color var(--ak-t-fast) var(--ak-ease); }
+.ak-clients li:hover .ak-clients__name { color: var(--ak-amber); }
+
+/* --- Mapa (náhled, Google Maps po kliknutí): sdílená pro panel Kontakt i O nás -- */
+.ak-map__frame { position: relative; overflow: hidden; border-radius: var(--ak-r-2); aspect-ratio: 4 / 3; background: var(--ak-ink-08); box-shadow: inset 0 0 0 1px var(--ak-ink-08); }
+.ak-map__frame > img, .ak-map__frame > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.ak-map__frame > img { filter: saturate(.4); }
+.ak-map__load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--ak-s-3); padding: var(--ak-s-5); text-align: center;
+  background: linear-gradient(0deg, rgb(250 248 244 / .82), rgb(250 248 244 / .55)); }
+.ak-map__load p { font-size: 13px; color: var(--ak-ink-64); }
+.ak-drawer__map { display: grid; gap: var(--ak-s-3); }
+.ak-drawer__map-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ak-s-4); flex-wrap: wrap; }
+.ak-drawer__frame { aspect-ratio: 16 / 8; box-shadow: inset 0 0 0 1px var(--ak-paper-16); }
+.ak-drawer__frame .ak-map__load { background: linear-gradient(0deg, rgb(2 24 44 / .72), rgb(2 24 44 / .28)); }
+.ak-drawer__frame .ak-map__load p { color: var(--ak-paper-72); }
+
+/* --- Mobilní menu: je vidět, že jde posouvat (šipky + slábnoucí okraje) ---- */
+.ak-nav__step { display: none; }
+@keyframes ak-nudge-x { 0%, 100% { translate: 0 0; } 50% { translate: 3px 0; } }
+@media (max-width: 1220px) {
+  .ak-nav__main { position: relative; }
+  .ak-nav__step { position: absolute; top: 50%; z-index: 2; width: 30px; height: 30px; margin-top: -15px; display: grid; place-items: center; border-radius: var(--ak-r-1);
+    color: var(--ak-navy); background: var(--ak-gold-soft); box-shadow: 0 0 0 4px var(--ak-navy-850); opacity: 0; pointer-events: none; transition: opacity var(--ak-t-fast) var(--ak-ease), background-color var(--ak-t-inv) var(--ak-ease), color var(--ak-t-inv) var(--ak-ease); }
+  .ak-nav__step:hover { background: var(--ak-navy); color: var(--ak-gold); box-shadow: 0 0 0 4px var(--ak-navy-850), inset 0 0 0 1px var(--ak-gold); }
+  .ak-nav__step--prev { left: 0; } .ak-nav__step--prev .ak-ico { transform: rotate(90deg); }
+  .ak-nav__step--next { right: 0; } .ak-nav__step--next .ak-ico { transform: rotate(-90deg); animation: ak-nudge-x 1.6s var(--ak-ease) infinite; }
+  .ak-nav__main.can-prev > .ak-nav__step--prev, .ak-nav__main.can-next > .ak-nav__step--next { opacity: 1; pointer-events: auto; }
+  .ak-nav__main.is-scrollable .ak-nav__scroll { -webkit-mask-image: none; mask-image: none; }
+  .ak-nav__main.can-next .ak-nav__scroll { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 88px), transparent calc(100% - 30px)); mask-image: linear-gradient(90deg, #000 calc(100% - 88px), transparent calc(100% - 30px)); }
+  .ak-nav__main.can-prev .ak-nav__scroll { -webkit-mask-image: linear-gradient(90deg, transparent 30px, #000 88px); mask-image: linear-gradient(90deg, transparent 30px, #000 88px); }
+  .ak-nav__main.can-prev.can-next .ak-nav__scroll { -webkit-mask-image: linear-gradient(90deg, transparent 30px, #000 88px, #000 calc(100% - 88px), transparent calc(100% - 30px)); mask-image: linear-gradient(90deg, transparent 30px, #000 88px, #000 calc(100% - 88px), transparent calc(100% - 30px)); }
+  .ak-nav__main.is-scrollable .ak-nav__menu { padding-right: 40px; }
+}
+@media (max-width: 640px) {
+  .ak-nav__step--next { right: 48px; }
+}
+
+/* --- Responzivita třetí vlny --------------------------------------------- */
+@media (max-width: 1180px) {
+  .ak-team--row .ak-team__people { grid-template-columns: repeat(var(--cols-md, 3), minmax(0, 1fr)); }
+  .ak-head__title:has(+ .ak-head__aside) { grid-column: 1 / 7; }
+  .ak-head__aside { grid-column: 7 / 13; }
+}
+@media (max-width: 860px) {
+  .ak-hero { justify-content: flex-start; min-height: clamp(560px, calc(100svh - var(--ak-nav-h)), 860px); }
+  .ak-hero__content { gap: var(--ak-s-5); padding-top: var(--ak-s-6); padding-bottom: 80px; }
+  .ak-hero__routes { grid-template-columns: minmax(0, 1fr); gap: var(--ak-s-2); }
+  .ak-route--glass { padding: 14px 14px 14px var(--ak-s-4); }
+  .ak-route--glass .ak-route__title { font-size: 19px; }
+  .ak-route--glass p { display: none; }
+  .ak-route--glass .ak-route__go { width: 36px; height: 36px; grid-row: 1; }
+  .ak-hero__down { bottom: 16px; width: 44px; height: 44px; margin-left: -22px; }
+  .ak-head__title:has(+ .ak-head__aside), .ak-head__aside { grid-column: 1 / -1; justify-self: start; }
+  .ak-team--row .ak-team__people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ak-drawer__frame { aspect-ratio: 16 / 9; }
+}
+
+/* Oblasti: vlevo nadpis, podnadpis a panel „Nevíte, kam váš případ patří?“, vpravo kompaktní mřížka 3 × 3 */
+.ak-areas__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ak-s-6); }
+.ak-areas__intro { display: grid; gap: var(--ak-s-4); align-content: start; }
+.ak-areas__intro .ak-lead { max-width: 440px; }
+.ak-areas__aside { display: grid; gap: var(--ak-s-4); justify-items: start; align-content: start; padding: var(--ak-s-6) var(--ak-s-5); border-radius: var(--ak-r-2);
+  background: rgb(248 196 111 / .06); box-shadow: inset 0 0 0 1px var(--ak-gold-40); }
+.ak-areas__aside p { font-size: 15px; line-height: 1.55; color: var(--ak-paper-72); }
+.ak-areas__aside .ak-h3 { font-size: 26px; }
+.ak-areas__phone { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ak-paper); transition: color var(--ak-t-fast) var(--ak-ease); }
+.ak-areas__phone .ak-ico { color: var(--ak-gold); }
+.ak-areas__phone:hover, .ak-areas__phone:focus-visible { color: var(--ak-gold); }
+@media (min-width: 1061px) and (max-width: 1199px) {
+  .ak-areas--logo .ak-areas__layout { grid-template-columns: minmax(0, 1fr) 240px; grid-template-areas: "intro intro" "grid aside"; column-gap: 24px; align-items: start; }
+  .ak-areas--logo .ak-areas__intro { grid-area: intro; }
+  .ak-areas--logo .ak-areas__cols { grid-area: grid; }
+  .ak-areas--logo .ak-areas__aside { grid-area: aside; position: sticky; top: calc(var(--ak-nav-h) + 24px); }
+}
+@media (min-width: 1200px) {
+  .ak-areas--logo .ak-areas__layout { grid-template-columns: minmax(320px, 1fr) minmax(0, 820px); grid-template-rows: auto 1fr; grid-template-areas: "intro grid" "aside grid";
+    column-gap: clamp(48px, 6vw, 112px); row-gap: var(--ak-s-6); }
+  .ak-areas--logo .ak-areas__intro { grid-area: intro; }
+  .ak-areas--logo .ak-areas__cols { grid-area: grid; }
+  .ak-areas--logo .ak-areas__aside { grid-area: aside; align-self: end; max-width: 400px; }
+}
+/* Světlá loga (Třinecké železárny, KOVONA, Třinecká projekce…): v původní barvě by na světlém pozadí zmizela, při najetí zůstávají tmavá */
+.ak-clients li:hover img.is-mono, .ak-clients img.is-mono:hover,
+.ak-clients li:hover img[src*="logo-tz"], .ak-clients img[src*="logo-tz"]:hover { filter: brightness(0); }

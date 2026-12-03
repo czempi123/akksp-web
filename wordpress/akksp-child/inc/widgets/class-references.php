@@ -70,18 +70,8 @@ class References extends Base {
 
 		$this->start_controls_section( 'clients_s', array( 'label' => __( 'Loga klientů', 'akksp' ) ) );
 		$this->add_control( 'clients_label', array( 'label' => __( 'Popisek', 'akksp' ), 'type' => Controls_Manager::TEXT, 'default' => 'Reference' ) );
-		$this->add_control( 'clients', array( 'label' => __( 'Loga (zobrazí se jednobarevně)', 'akksp' ), 'type' => Controls_Manager::GALLERY, 'default' => array() ) );
+		$this->add_control( 'clients', array( 'label' => __( 'Loga (zobrazí se černě, barevně při najetí)', 'akksp' ), 'type' => Controls_Manager::GALLERY, 'default' => array() ) );
 		$this->end_controls_section();
-	}
-
-	/** Iniciály ze jména (pro odznak bez loga). */
-	private function initials( $name ) {
-		$parts = preg_split( '/\s+/u', trim( (string) $name ) );
-		$out   = '';
-		foreach ( array_slice( $parts, 0, 2 ) as $p ) {
-			$out .= mb_substr( $p, 0, 1 );
-		}
-		return mb_strtoupper( $out );
 	}
 
 	protected function render() {
@@ -100,7 +90,7 @@ class References extends Base {
 					<?php if ( ! empty( $q['logo']['url'] ) || ! empty( $q['logo']['id'] ) ) : ?>
 					<span class="ak-ref__badge"><?php echo $this->image( $q['logo'], '', 'medium', array( 'alt' => $q['company'] ) ); // phpcs:ignore ?></span>
 					<?php else : ?>
-					<span class="ak-ref__badge ak-ref__badge--mono" aria-hidden="true"><?php echo esc_html( $this->initials( $q['name'] ) ); ?></span>
+					<span class="ak-ref__badge ak-ref__badge--person" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4.6"/><path d="M2.5 24.5c0-6 4.3-10.2 9.5-10.2s9.5 4.2 9.5 10.2z"/></svg></span>
 					<?php endif; ?>
 					<span><b><?php echo esc_html( $q['name'] ); ?></b><span class="ak-mono"><?php echo esc_html( $q['company'] ); ?></span></span>
 				</figcaption>
